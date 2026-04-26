@@ -1,0 +1,508 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Document Comparison - JCHF_103107</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+        .header h2 {
+            margin: 0 0 10px 0;
+        }
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .legend {
+            background: #f8f9fa;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 4px;
+            border: 1px solid #dee2e6;
+        }
+        .legend-item {
+            display: inline-block;
+            margin-right: 20px;
+            padding: 5px 10px;
+        }
+        .deletion-legend {
+            color: #dc3545;
+            text-decoration: line-through;
+            font-weight: bold;
+        }
+        .insertion-legend {
+            color: #0066cc;
+            font-weight: bold;
+        }
+        .info-box {
+            background: #e7f3ff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+            border-left: 4px solid #2196F3;
+        }
+        .comparison-content {
+            margin: 20px 0;
+        }
+        .line {
+            margin: 8px 0;
+            padding: 8px;
+            font-family: monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            border-left: 3px solid transparent;
+        }
+        .line-number {
+            color: #999;
+            margin-right: 10px;
+            font-size: 12px;
+            user-select: none;
+        }
+        .deleted {
+            background: #ffe6e6;
+            border-left-color: #dc3545;
+        }
+        .deleted .content {
+            color: #dc3545;
+            text-decoration: line-through;
+        }
+        .inserted {
+            background: #e6f0ff;
+            border-left-color: #0066cc;
+        }
+        .inserted .content {
+            color: #0066cc;
+            font-weight: bold;
+        }
+        .unchanged {
+            background: #ffffff;
+            border-left-color: #28a745;
+        }
+        .marker {
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        .deleted .marker {
+            color: #dc3545;
+        }
+        .inserted .marker {
+            color: #0066cc;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 2px 6px;
+            margin-left: 10px;
+            border-radius: 3px;
+            font-size: 11px;
+            font-weight: normal;
+        }
+        .badge-deleted {
+            background: #dc3545;
+            color: white;
+        }
+        .badge-inserted {
+            background: #0066cc;
+            color: white;
+        }
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            text-align: center;
+            border-top: 3px solid;
+        }
+        .card-deletions {
+            border-top-color: #dc3545;
+        }
+        .card-insertions {
+            border-top-color: #0066cc;
+        }
+        .card-quality {
+            border-top-color: #ffc107;
+        }
+        .card-number {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .quality-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .quality-high {
+            background: #28a745;
+            color: white;
+        }
+        .quality-medium {
+            background: #ffc107;
+            color: #333;
+        }
+        .quality-low {
+            background: #dc3545;
+            color: white;
+        }
+        .button {
+            background-color: #2196F3;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 5px;
+            border: none;
+            cursor: pointer;
+        }
+        .button:hover {
+            background-color: #0b7dda;
+        }
+        hr {
+            margin: 20px 0;
+            border: 0;
+            border-top: 1px solid #dee2e6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>📄 Document Quality Review Report</h2>
+            <p><strong>File:</strong> JCHF_103107_tud.docx</p>
+            <p><strong>Compared with:</strong> JCHF_103107.docx</p>
+            <p><strong>Generated:</strong> 2026-04-26 16:28:09</p>
+        </div>
+        
+        <div class="note">
+            <strong>ℹ️ Note:</strong> Metadata, headers, formatting markers, and coversheet content have been excluded from this comparison
+        </div>
+        
+        <div class="legend">
+            <strong>Legend:</strong>
+            <span class="legend-item"><span class="deletion-legend">✗ Red with Strikethrough</span> = Deleted from OLD document</span>
+            <span class="legend-item"><span class="insertion-legend">✓ Blue Bold</span> = Inserted into NEW document</span>
+        </div>
+        
+        <div class="summary-cards">
+            <div class="card card-deletions">
+                <h3>📉 Deletions</h3>
+                <div class="card-number">11</div>
+                <div>paragraphs removed</div>
+            </div>
+            <div class="card card-insertions">
+                <h3>📈 Insertions</h3>
+                <div class="card-number">10</div>
+                <div>paragraphs added</div>
+            </div>
+            <div class="card card-quality">
+                <h3>⭐ Quality Score</h3>
+                <div class="card-number">58%</div>
+                <div class="quality-badge quality-medium">Medium Quality</div>
+            </div>
+        </div>
+        
+        <div class="info-box">
+            <strong>📊 Comparison Summary:</strong><br>
+            • Total Changes: 21<br>
+            • Deletion Rate: 20.8% of total content<br>
+            • Insertion Rate: 18.9% of total content
+        </div>
+        
+        <h3>📄 Detailed Comparison</h3>
+        <hr>
+        <div class="comparison-content">
+
+            <div class="line unchanged">
+                <span class="line-number">[1]</span>
+                <span class="content">Marchetta et al</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[2]</span>
+                <span class="content">Malnutrition in Temporary Mechanical Circulatory Support</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[3]</span>
+                <span class="content">Real-World Analysis of Malnutrition and 1-Year Mortality in Patients Treated With Temporary Mechanical Circulatory Support</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[4]</span>
+                <span class="marker">✗</span>
+                <span class="content">Michele Marchetta, MD,a Michele Golino, MD, PhD,b Joe Krenitsky, MS, RDN,c Abby Michaels, MS, RDN,c Salvatore Carbone, PhD, RDN,d,e Francesco Moroni, MDf</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[5]</span>
+                <span class="marker">✓</span>
+                <span class="content">Michele Marchetta, MD, Michele Golino, MD, PhD, Joe Krenitsky, MS, RDN, Abby Michaels, MS, RDN, Salvatore Carbone, PhD, RDN,, Francesco Moroni, MD</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[6]</span>
+                <span class="content">From the</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[7]</span>
+                <span class="content">aBerne Cardiovascular Research Center and Division of Cardiology, University of Virginia, Charlottesville, Virginia, USA;</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[8]</span>
+                <span class="content">bDivision of Cardiology, College of Medicine, University of Florida, Jacksonville, Florida, USA;</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[9]</span>
+                <span class="content">cDepartment of Clinical Nutrition, University of Virginia Health System, Charlottesville, Virginia, USA;</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[10]</span>
+                <span class="content">dNutrition Program, EVMS School of Health Professions, Macon and Joan Brock Virginia Health Sciences, Old Dominion University, Norfolk, Virginia, USA;</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[11]</span>
+                <span class="content">eDivision of Endocrine and Metabolic Disorders, Strelitz Diabetes Center, Department of Medicine, Eastern Virginia Medical School, Macon and Joan Brock Virginia Health Sciences, Old Dominion University, Norfolk, Virginia, USA; and the</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[12]</span>
+                <span class="content">fDivision of Cardiology, Department of Internal Medicine, School of Medicine, University of Virginia, Charlottesville, Virginia, USA.</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[13]</span>
+                <span class="content">Manuscript received February 18, 2025; revised manuscript received April 8, 2026, accepted April 15, 2026.</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[14]</span>
+                <span class="marker">✗</span>
+                <span class="content">Address for correspondence: Dr Francesco Moroni, Cardiology and Critical Care Medicine, Room 1162, 409 Lane Road, MR4, Charlottesville, Virginia 22903, USA. E-mail: frnmoroni@gmail.com</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[15]</span>
+                <span class="marker">✓</span>
+                <span class="content">Address for correspondence: Dr Francesco Moroni, Cardiology and Critical Care Medicine, Room 1162, 409 Lane Road, MR4, Charlottesville, Virginia 22903, USA. E-mail:</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[16]</span>
+                <span class="content">Abbreviations and Acronyms:</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[17]</span>
+                <span class="content">CS: cardiogenic shock; PSM: propensity score matching; TMCS: temporary mechanical circulatory support</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[18]</span>
+                <span class="content">What is the clinical question being addressed?</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[19]</span>
+                <span class="content">What is the prevalence of malnutrition and its impact on long-term outcomes among patients supported with temporary mechanical circulatory support?</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[20]</span>
+                <span class="content">What is the main finding?</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[21]</span>
+                <span class="content">Malnutrition was common and associated with significantly higher 1-year mortality, underscoring the need for routine nutritional assessment in this population.</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[22]</span>
+                <span class="marker">✗</span>
+                <span class="content">Critically ill patients are at risk for malnutrition, characterized by altered nutrient intake and changes in body composition, including reduction of muscle mass.1 These patients are at risk of not meeting their nutritional requirements.2 Cardiogenic shock (CS) is a prototypical critical illness, and temporary mechanical circulatory supports (TMCS) has become the mainstay for CS treatment. However, patients supported with TMCS inherit metabolic and inflammatory alterations related to CS itself and to device–host interactions, potentially increasing the risk of malnutrition. Data regarding the prevalence of malnutrition and its impact on outcomes among patients with CS supported with TMCS have been lacking. We investigated the prevalence of malnutrition and its association with long-term outcomes in patients receiving TMCS.</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[23]</span>
+                <span class="marker">✗</span>
+                <span class="content">Methods</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[24]</span>
+                <span class="marker">✓</span>
+                <span class="content">Critically ill patients are at risk for malnutrition, characterized by altered nutrient intake and changes in body composition, including reduction of muscle mass. These patients are at risk of not meeting their nutritional requirements. Cardiogenic shock (CS) is a prototypical critical illness, and temporary mechanical circulatory supports (TMCS) has become the mainstay for CS treatment. However, patients supported with TMCS inherit metabolic and inflammatory alterations related to CS itself and to device–host interactions, potentially increasing the risk of malnutrition. Data regarding the prevalence of malnutrition and its impact on outcomes among patients with CS supported with TMCS have been lacking. We investigated the prevalence of malnutrition and its association with long-term outcomes in patients receiving TMCS.</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[25]</span>
+                <span class="marker">✓</span>
+                <span class="content">Methods materials-methods</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[26]</span>
+                <span class="content">We used the TriNetX Research Network, providing real-time, deidentified data from electronic medical records. This study was exempt from institutional review board oversight and informed consent requirements. The TriNetX network was searched on October 31, 2025, covering 71 U.S. health care organizations. We included adults (aged ≥18 years) hospitalized for heart failure, acute myocardial infarction, or CS and requiring TMCS (intra-aortic balloon pump, Impella, extracorporeal membrane oxygenation, or percutaneous ventricular assist device) between 2005 and 2025. We excluded patients with prior or listed orthotopic heart transplantation. We divided patients into 2 groups based on the presence or absence of a documented diagnosis of malnutrition as recorded in the clinical chart (International Classification of Diseases–10th Revision–Clinical Modification [ICD-10-CM] E40-E46). For each patient, the starting point of the analysis corresponded to the first hospitalization in which TMCS was initiated. The primary endpoint was all-cause mortality.</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[27]</span>
+                <span class="content">Data analysis was conducted using the TriNetX analytics platform. Continuous variables were presented as mean ± SD and compared using independent samples Student’s t-tests, and categorical variables were reported as count and percentage and compared using the chi-square test. Patients were matched using 1:1 propensity score matching (PSM) by age at index event, sex, race, ischemic heart disease, infectious disease, and neoplastic disease. These variables were selected because they strongly affect nutritional status, disease severity, and prognosis. Cumulative incidence curves were derived from Kaplan-Meier survival curves and compared using the log-rank test. HRs and 95% CIs were estimated using Cox proportional hazards regression analysis. Propensity scores were generated via logistic regression, and patients were matched 1:1 using a greedy nearest-neighbor algorithm with a caliper set at 0.1 of the pooled SDs and including a randomization step to minimize selection bias. Baseline balance before and after matching was assessed using standardized mean difference, with values &lt;0.1 indicating adequate balance.</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[28]</span>
+                <span class="content">We also performed a post hoc landmark analysis assessing events before and after a 30-day time frame, which was selected based on the visual inspection of the cumulative incidence curves. For the 1-year analysis, we excluded patients who died before day 1 of the index hospitalization because very early deaths are predominantly driven by acute shock severity rather than nutritional status. We performed 2 sensitivity analyses: one restricted to the most recent 5 years (2020-2025) to account for advances in clinical practice, and the other restricted to hospital-acquired malnutrition, with expansion of the PSM to include body mass index, cirrhosis, and renal replacement therapy.</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[29]</span>
+                <span class="marker">✗</span>
+                <span class="content">Results</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[30]</span>
+                <span class="marker">✗</span>
+                <span class="content">We included 91,058 eligible patients requiring TMCS between 2005 and 2025. Among these, 14,584 (16%) had a diagnosis of malnutrition. Before PSM, patients with malnutrition were younger and more often Black (Figure 1A). Malnourished patients had a higher prevalence of ischemic heart disease, infectious diseases, and cancer. Before PSM, patients with malnutrition had a significantly higher mortality (40.5% vs 29.0%; log-rank P &lt; 0.001; HR: 1.37 [95% CI: 1.33-1.41]) compared with patients without malnutrition. After PSM, each group consisted of 14,510 patients with substantial reduction of baseline imbalances across matching variables. Mortality was significantly higher among patients with malnutrition (40.5% vs 30.9%; log-rank P &lt; 0.001; HR: 1.30 [95% CI: 1.25-1.35]) (Figure 1B).</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[31]</span>
+                <span class="marker">✗</span>
+                <span class="content">We additionally performed a post hoc landmark analysis to distinguish early (≤30 days) from later (31-365 days) mortality. The 30-day mortality did not significantly differ between the 2 groups in the matched cohort (23.3% vs 22.9%; HR: 0.96 [95% CI: 0.92-1.01]; log-rank P = 0.150). By contrast, among patients who survived beyond 30 days, malnutrition was associated with a sustained increase in mortality during the 31 to 365 days of follow-up observation in the matched cohort (22.5% vs 10.4%; HR: 2.30 [95% CI: 2.15-2.47]; log-rank P &lt; 0.001) (Figure 1B).</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[32]</span>
+                <span class="marker">✓</span>
+                <span class="content">Results results</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[33]</span>
+                <span class="marker">✓</span>
+                <span class="content">We included 91,058 eligible patients requiring TMCS between 2005 and 2025. Among these, 14,584 (16%) had a diagnosis of malnutrition. Before PSM, patients with malnutrition were younger and more often Black (fig1). Malnourished patients had a higher prevalence of ischemic heart disease, infectious diseases, and cancer. Before PSM, patients with malnutrition had a significantly higher mortality (40.5% vs 29.0%; log-rank P &lt; 0.001; HR: 1.37 [95% CI: 1.33-1.41]) compared with patients without malnutrition. After PSM, each group consisted of 14,510 patients with substantial reduction of baseline imbalances across matching variables. Mortality was significantly higher among patients with malnutrition (40.5% vs 30.9%; log-rank P &lt; 0.001; HR: 1.30 [95% CI: 1.25-1.35]) ().</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[34]</span>
+                <span class="marker">✓</span>
+                <span class="content">We additionally performed a post hoc landmark analysis to distinguish early (≤30 days) from later (31-365 days) mortality. The 30-day mortality did not significantly differ between the 2 groups in the matched cohort (23.3% vs 22.9%; HR: 0.96 [95% CI: 0.92-1.01]; log-rank P = 0.150). By contrast, among patients who survived beyond 30 days, malnutrition was associated with a sustained increase in mortality during the 31 to 365 days of follow-up observation in the matched cohort (22.5% vs 10.4%; HR: 2.30 [95% CI: 2.15-2.47]; log-rank P &lt; 0.001) ().</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[35]</span>
+                <span class="content">In the first sensitivity analysis restricted to the most recent 5 years, the primary outcome remained higher in the malnutrition group: 1,862 of 4,541 (41.0%) vs 1,365 of 4,388 (31.1%) (HR: 1.31 [95% CI: 1.22-1.40]; log-rank P &lt; 0.001). Similar findings were observed in the analysis restricted to hospital-acquired malnutrition with expanded PSM: 3,631 of 9,192 (39.5%) vs 2,743 of 8,989 (30.5%) (HR: 1.28 [95% CI: 1.22-1.34]; log-rank P &lt; 0.001).</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[36]</span>
+                <span class="marker">✗</span>
+                <span class="content">Discussion</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[37]</span>
+                <span class="marker">✓</span>
+                <span class="content">Discussion discussion</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[38]</span>
+                <span class="content">This large real-world analysis showed that malnutrition is common among patients requiring TMCS and is associated with significantly higher long-term mortality, independent of age, sex, and race, ischemic heart disease, infectious disease, or neoplastic disease. Despite advancements in guideline-directed medical therapy, the excess mortality after 30 days suggests malnutrition reflects reduced physiological reserve and impaired recovery capacity beyond acute shock severity, with limited nutritional strategies. Clinical nutrition trials have historically excluded or underrepresented patients with CS and those requiring TMCS.</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[39]</span>
+                <span class="marker">✗</span>
+                <span class="content">Notably, EFFORT (Effect of Early Nutritional Support on Frailty, Functional Outcomes, and Recovery of Malnourished Medical Inpatients Trial) demonstrated that early individualized nutritional support in hospitalized patients at nutritional risk reduced adverse clinical outcomes.3 A subanalysis of the EFFORT trial in heart failure similarly showed a reduction in mortality and major cardiovascular events.4 Although not specifically studied in CS, these findings reinforce malnutrition as a modifiable therapeutic target deserving investigation in this setting. Our findings suggest this population may require targeted and individualized nutritional assessment and intervention, particularly during the recovery phase. Whether early nutrition strategies or postdischarge support can reduce late mortality remains unknown.</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[40]</span>
+                <span class="marker">✓</span>
+                <span class="content">Notably, EFFORT (Effect of Early Nutritional Support on Frailty, Functional Outcomes, and Recovery of Malnourished Medical Inpatients Trial) demonstrated that early individualized nutritional support in hospitalized patients at nutritional risk reduced adverse clinical outcomes. A subanalysis of the EFFORT trial in heart failure similarly showed a reduction in mortality and major cardiovascular events. Although not specifically studied in CS, these findings reinforce malnutrition as a modifiable therapeutic target deserving investigation in this setting. Our findings suggest this population may require targeted and individualized nutritional assessment and intervention, particularly during the recovery phase. Whether early nutrition strategies or postdischarge support can reduce late mortality remains unknown.</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[41]</span>
+                <span class="content">Study limitations</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[42]</span>
+                <span class="content">The observed low prevalence of malnutrition likely reflects underascertainment over 2005-2025 and variable nutritional screening across centers. ICD-based definitions also limit phenotypic granularity, and our analysis cannot determine whether malnutrition has independent prognostic value or reflects concomitant high-risk conditions. Moreover, the role of nutritional support during hospitalization could not be assessed, underscoring the need for prospective clinical trials. Despite these constraints, real-world data remain useful to study large, heterogeneous populations across different health care systems and geographic regions and to generate hypotheses for future studies.</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[43]</span>
+                <span class="marker">✗</span>
+                <span class="content">Conclusions</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[44]</span>
+                <span class="marker">✓</span>
+                <span class="content">Conclusions conclusion</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[45]</span>
+                <span class="content">Malnutrition is common in TMCS patients and is associated with worse long-term survival. Systematic malnutrition assessment is urgently needed, and future trials should identify the most effective nutrition strategies to improve outcomes in this vulnerable population.</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[46]</span>
+                <span class="content">Funding Support and Author Disclosures</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[47]</span>
+                <span class="content">The authors have reported that they have no relationships relevant to the contents of this paper to disclose.</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[48]</span>
+                <span class="content">References</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[49]</span>
+                <span class="content">1. Soeters PB, Schols AMWJ. Advances in understanding and assessing malnutrition. Curr Opin Clin Nutr Metab Care. 2009;12(5):487-494. doi:10.1097/MCO.0b013e32832da243</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[50]</span>
+                <span class="content">2. Lew CCH, Lee ZY, Day AG, et al. The association between malnutrition and high protein treatment on outcomes in critically ill patients: a post hoc analysis of the EFFORT protein randomized trial. Chest. 2024;165(6):1380-1391. doi:10.1016/j.chest.2024.02.008</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[51]</span>
+                <span class="content">3. Schuetz P, Fehr R, Baechli V, et al. Individualised nutritional support in medical inpatients at nutritional risk: a randomised clinical trial. Lancet. 2019;393(10188):2312-2321. doi:10.1016/S0140-6736(18)32776-4</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[52]</span>
+                <span class="content">4. Hersberger L, Dietz A, Bürgler H, et al. Individualized nutritional support for hospitalized patients with chronic heart failure. J Am Coll Cardiol. 2021;77(18):2307-2319. doi:10.1016/j.jacc.2021.03.232 KEY WORDS malnutrition, mechanical circulatory support, mortality</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[53]</span>
+                <span class="marker">✗</span>
+                <span class="content">Figure 1 Patient Characteristics and Mortality Outcomes (A) Baseline characteristics. (B) Survival curves post-PSM and landmark analysis. BMI = body mass index; CRP = C-reactive protein; PSM = propensity score matching; SMD = standardized mean difference.</span>
+                <span class="status-badge badge-deleted">DELETED</span>
+            </div>
+        </div>
+        <hr>
+        <div style="text-align: center; margin-top: 30px;">
+            <button onclick="window.print()" class="button">🖨️ Print Report</button>
+            <a href="main_report.html" class="button">📊 Back to Dashboard</a>
+        </div>
+    </div>
+</body>
+</html>

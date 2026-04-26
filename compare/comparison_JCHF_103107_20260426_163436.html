@@ -1,0 +1,535 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Document Comparison Report - JCHF_103107</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+        .header h2 {
+            margin: 0 0 10px 0;
+        }
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .legend {
+            background: #f8f9fa;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 4px;
+            border: 1px solid #dee2e6;
+        }
+        .legend-item {
+            display: inline-block;
+            margin-right: 20px;
+            padding: 5px 10px;
+        }
+        .deletion-legend {
+            color: #dc3545;
+            text-decoration: line-through;
+            font-weight: bold;
+        }
+        .insertion-legend {
+            color: #0066cc;
+            font-weight: bold;
+        }
+        .info-box {
+            background: #e7f3ff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+            border-left: 4px solid #2196F3;
+        }
+        .comparison-content {
+            margin: 20px 0;
+            max-height: 600px;
+            overflow-y: auto;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 10px;
+        }
+        .line {
+            margin: 8px 0;
+            padding: 8px;
+            font-family: monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            border-left: 3px solid transparent;
+        }
+        .line-number {
+            color: #999;
+            margin-right: 10px;
+            font-size: 12px;
+            user-select: none;
+        }
+        .deleted {
+            background: #ffe6e6;
+            border-left-color: #dc3545;
+        }
+        .deleted .content {
+            color: #dc3545;
+            text-decoration: line-through;
+        }
+        .inserted {
+            background: #e6f0ff;
+            border-left-color: #0066cc;
+        }
+        .inserted .content {
+            color: #0066cc;
+            font-weight: bold;
+        }
+        .unchanged {
+            background: #ffffff;
+            border-left-color: #28a745;
+        }
+        .marker {
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        .deleted .marker {
+            color: #dc3545;
+        }
+        .inserted .marker {
+            color: #0066cc;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 2px 6px;
+            margin-left: 10px;
+            border-radius: 3px;
+            font-size: 11px;
+            font-weight: normal;
+        }
+        .badge-deleted {
+            background: #dc3545;
+            color: white;
+        }
+        .badge-inserted {
+            background: #0066cc;
+            color: white;
+        }
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            text-align: center;
+            border-top: 3px solid;
+        }
+        .card-deletions {
+            border-top-color: #dc3545;
+        }
+        .card-insertions {
+            border-top-color: #0066cc;
+        }
+        .card-quality {
+            border-top-color: #ffc107;
+        }
+        .card-number {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .quality-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .quality-high {
+            background: #28a745;
+            color: white;
+        }
+        .quality-medium {
+            background: #ffc107;
+            color: #333;
+        }
+        .quality-low {
+            background: #dc3545;
+            color: white;
+        }
+        .button {
+            background-color: #2196F3;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 5px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .button-docx {
+            background-color: #28a745;
+        }
+        .button-docx:hover {
+            background-color: #218838;
+        }
+        .button:hover {
+            background-color: #0b7dda;
+        }
+        hr {
+            margin: 20px 0;
+            border: 0;
+            border-top: 1px solid #dee2e6;
+        }
+        .file-info {
+            background: #f8f9fa;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>📄 Document Quality Review Report</h2>
+            <p><strong>File Name:</strong> JCHF_103107_tud.docx</p>
+            <p><strong>Base Name:</strong> JCHF_103107</p>
+            <p><strong>Comparison Date:</strong> 2026-04-26 16:34:36</p>
+        </div>
+        
+        <div class="note">
+            <strong>ℹ️ Note:</strong> Metadata, headers, formatting markers, and coversheet content have been excluded from this comparison
+        </div>
+        
+        <div class="legend">
+            <strong>Legend:</strong>
+            <span class="legend-item"><span class="deletion-legend">✗ Red with Strikethrough</span> = Deleted from OLD document</span>
+            <span class="legend-item"><span class="insertion-legend">✓ Blue Bold</span> = Inserted into NEW document</span>
+        </div>
+        
+        <div class="summary-cards">
+            <div class="card card-deletions">
+                <h3>📉 Deletions</h3>
+                <div class="card-number">11</div>
+                <div>paragraphs removed</div>
+                <small>(20.8% of content)</small>
+            </div>
+            <div class="card card-insertions">
+                <h3>📈 Insertions</h3>
+                <div class="card-number">10</div>
+                <div>paragraphs added</div>
+                <small>(18.9% of content)</small>
+            </div>
+            <div class="card card-quality">
+                <h3>⭐ Quality Score</h3>
+                <div class="card-number">58%</div>
+                <div class="quality-badge quality-medium">Medium Quality</div>
+            </div>
+        </div>
+        
+        <div class="info-box">
+            <strong>📊 Comparison Summary:</strong><br>
+            • Total Changes: 21 (39.6% of content)<br>
+            • Unchanged Paragraphs: 32<br>
+            • Total Paragraphs Analyzed: 53
+        </div>
+        
+        <div class="file-info">
+            <strong>📁 Download Options:</strong>
+            <a href="compare_JCHF_103107_20260426_163436.docx" class="button button-docx" download style="margin-left: 10px;">📥 Download Comparison DOCX</a>
+            <span style="margin-left: 10px; font-size: 12px; color: #666;">(Microsoft Word document with tracked changes)</span>
+        </div>
+        
+        <h3>📄 Detailed Comparison (Original Content with Tracked Changes)</h3>
+        <hr>
+        <div class="comparison-content">
+
+            <div class="line unchanged">
+                <span class="line-number">[1]</span>
+                <span class="content">Marchetta et al</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[2]</span>
+                <span class="content">Malnutrition in Temporary Mechanical Circulatory Support</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[3]</span>
+                <span class="content">Real-World Analysis of Malnutrition and 1-Year Mortality in Patients Treated With Temporary Mechanical Circulatory Support</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[4]</span>
+                <span class="marker">✗</span>
+                <span class="content">Michele Marchetta, MD,a Michele Golino, MD, PhD,b Joe Krenitsky, MS, RDN,c Abby Michaels, MS, RDN,c Salvatore Carbone, PhD, RDN,d,e Francesco Moroni, MDf</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[5]</span>
+                <span class="marker">✓</span>
+                <span class="content">Michele Marchetta, MD, Michele Golino, MD, PhD, Joe Krenitsky, MS, RDN, Abby Michaels, MS, RDN, Salvatore Carbone, PhD, RDN,, Francesco Moroni, MD</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[6]</span>
+                <span class="content">From the</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[7]</span>
+                <span class="content">aBerne Cardiovascular Research Center and Division of Cardiology, University of Virginia, Charlottesville, Virginia, USA;</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[8]</span>
+                <span class="content">bDivision of Cardiology, College of Medicine, University of Florida, Jacksonville, Florida, USA;</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[9]</span>
+                <span class="content">cDepartment of Clinical Nutrition, University of Virginia Health System, Charlottesville, Virginia, USA;</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[10]</span>
+                <span class="content">dNutrition Program, EVMS School of Health Professions, Macon and Joan Brock Virginia Health Sciences, Old Dominion University, Norfolk, Virginia, USA;</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[11]</span>
+                <span class="content">eDivision of Endocrine and Metabolic Disorders, Strelitz Diabetes Center, Department of Medicine, Eastern Virginia Medical School, Macon and Joan Brock Virginia Health Sciences, Old Dominion Universit...</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[12]</span>
+                <span class="content">fDivision of Cardiology, Department of Internal Medicine, School of Medicine, University of Virginia, Charlottesville, Virginia, USA.</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[13]</span>
+                <span class="content">Manuscript received February 18, 2025; revised manuscript received April 8, 2026, accepted April 15, 2026.</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[14]</span>
+                <span class="marker">✗</span>
+                <span class="content">Address for correspondence: Dr Francesco Moroni, Cardiology and Critical Care Medicine, Room 1162, 409 Lane Road, MR4, Charlottesville, Virginia 22903, USA. E-mail: frnmoroni@gmail.com</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[15]</span>
+                <span class="marker">✓</span>
+                <span class="content">Address for correspondence: Dr Francesco Moroni, Cardiology and Critical Care Medicine, Room 1162, 409 Lane Road, MR4, Charlottesville, Virginia 22903, USA. E-mail:</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[16]</span>
+                <span class="content">Abbreviations and Acronyms:</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[17]</span>
+                <span class="content">CS: cardiogenic shock; PSM: propensity score matching; TMCS: temporary mechanical circulatory support</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[18]</span>
+                <span class="content">What is the clinical question being addressed?</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[19]</span>
+                <span class="content">What is the prevalence of malnutrition and its impact on long-term outcomes among patients supported with temporary mechanical circulatory support?</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[20]</span>
+                <span class="content">What is the main finding?</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[21]</span>
+                <span class="content">Malnutrition was common and associated with significantly higher 1-year mortality, underscoring the need for routine nutritional assessment in this population.</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[22]</span>
+                <span class="marker">✗</span>
+                <span class="content">Critically ill patients are at risk for malnutrition, characterized by altered nutrient intake and changes in body composition, including reduction of muscle mass.1 These patients are at risk of not m...</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[23]</span>
+                <span class="marker">✗</span>
+                <span class="content">Methods</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[24]</span>
+                <span class="marker">✓</span>
+                <span class="content">Critically ill patients are at risk for malnutrition, characterized by altered nutrient intake and changes in body composition, including reduction of muscle mass. These patients are at risk of not me...</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[25]</span>
+                <span class="marker">✓</span>
+                <span class="content">Methods materials-methods</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[26]</span>
+                <span class="content">We used the TriNetX Research Network, providing real-time, deidentified data from electronic medical records. This study was exempt from institutional review board oversight and informed consent requi...</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[27]</span>
+                <span class="content">Data analysis was conducted using the TriNetX analytics platform. Continuous variables were presented as mean ± SD and compared using independent samples Student’s t-tests, and categorical variables w...</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[28]</span>
+                <span class="content">We also performed a post hoc landmark analysis assessing events before and after a 30-day time frame, which was selected based on the visual inspection of the cumulative incidence curves. For the 1-ye...</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[29]</span>
+                <span class="marker">✗</span>
+                <span class="content">Results</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[30]</span>
+                <span class="marker">✗</span>
+                <span class="content">We included 91,058 eligible patients requiring TMCS between 2005 and 2025. Among these, 14,584 (16%) had a diagnosis of malnutrition. Before PSM, patients with malnutrition were younger and more often...</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[31]</span>
+                <span class="marker">✗</span>
+                <span class="content">We additionally performed a post hoc landmark analysis to distinguish early (≤30 days) from later (31-365 days) mortality. The 30-day mortality did not significantly differ between the 2 groups in the...</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[32]</span>
+                <span class="marker">✓</span>
+                <span class="content">Results results</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[33]</span>
+                <span class="marker">✓</span>
+                <span class="content">We included 91,058 eligible patients requiring TMCS between 2005 and 2025. Among these, 14,584 (16%) had a diagnosis of malnutrition. Before PSM, patients with malnutrition were younger and more often...</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[34]</span>
+                <span class="marker">✓</span>
+                <span class="content">We additionally performed a post hoc landmark analysis to distinguish early (≤30 days) from later (31-365 days) mortality. The 30-day mortality did not significantly differ between the 2 groups in the...</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[35]</span>
+                <span class="content">In the first sensitivity analysis restricted to the most recent 5 years, the primary outcome remained higher in the malnutrition group: 1,862 of 4,541 (41.0%) vs 1,365 of 4,388 (31.1%) (HR: 1.31 [95% ...</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[36]</span>
+                <span class="marker">✗</span>
+                <span class="content">Discussion</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[37]</span>
+                <span class="marker">✓</span>
+                <span class="content">Discussion discussion</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[38]</span>
+                <span class="content">This large real-world analysis showed that malnutrition is common among patients requiring TMCS and is associated with significantly higher long-term mortality, independent of age, sex, and race, isch...</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[39]</span>
+                <span class="marker">✗</span>
+                <span class="content">Notably, EFFORT (Effect of Early Nutritional Support on Frailty, Functional Outcomes, and Recovery of Malnourished Medical Inpatients Trial) demonstrated that early individualized nutritional support ...</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[40]</span>
+                <span class="marker">✓</span>
+                <span class="content">Notably, EFFORT (Effect of Early Nutritional Support on Frailty, Functional Outcomes, and Recovery of Malnourished Medical Inpatients Trial) demonstrated that early individualized nutritional support ...</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[41]</span>
+                <span class="content">Study limitations</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[42]</span>
+                <span class="content">The observed low prevalence of malnutrition likely reflects underascertainment over 2005-2025 and variable nutritional screening across centers. ICD-based definitions also limit phenotypic granularity...</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[43]</span>
+                <span class="marker">✗</span>
+                <span class="content">Conclusions</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[44]</span>
+                <span class="marker">✓</span>
+                <span class="content">Conclusions conclusion</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[45]</span>
+                <span class="content">Malnutrition is common in TMCS patients and is associated with worse long-term survival. Systematic malnutrition assessment is urgently needed, and future trials should identify the most effective nut...</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[46]</span>
+                <span class="content">Funding Support and Author Disclosures</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[47]</span>
+                <span class="content">The authors have reported that they have no relationships relevant to the contents of this paper to disclose.</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[48]</span>
+                <span class="content">References</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[49]</span>
+                <span class="content">1. Soeters PB, Schols AMWJ. Advances in understanding and assessing malnutrition. Curr Opin Clin Nutr Metab Care. 2009;12(5):487-494. doi:10.1097/MCO.0b013e32832da243</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[50]</span>
+                <span class="content">2. Lew CCH, Lee ZY, Day AG, et al. The association between malnutrition and high protein treatment on outcomes in critically ill patients: a post hoc analysis of the EFFORT protein randomized trial. C...</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[51]</span>
+                <span class="content">3. Schuetz P, Fehr R, Baechli V, et al. Individualised nutritional support in medical inpatients at nutritional risk: a randomised clinical trial. Lancet. 2019;393(10188):2312-2321. doi:10.1016/S0140-...</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[52]</span>
+                <span class="content">4. Hersberger L, Dietz A, Bürgler H, et al. Individualized nutritional support for hospitalized patients with chronic heart failure. J Am Coll Cardiol. 2021;77(18):2307-2319. doi:10.1016/j.jacc.2021.0...</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[53]</span>
+                <span class="marker">✗</span>
+                <span class="content">Figure 1 Patient Characteristics and Mortality Outcomes (A) Baseline characteristics. (B) Survival curves post-PSM and landmark analysis. BMI = body mass index; CRP = C-reactive protein; PSM = propens...</span>
+                <span class="status-badge badge-deleted">DELETED</span>
+            </div>
+        </div>
+        <hr>
+        <div style="text-align: center; margin-top: 30px;">
+            <button onclick="window.print()" class="button">🖨️ Print Report</button>
+            <a href="main_report.html" class="button">📊 Back to Dashboard</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,2029 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Document Comparison Report - JCHF_103108</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+        .header h2 {
+            margin: 0 0 10px 0;
+        }
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .legend {
+            background: #f8f9fa;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 4px;
+            border: 1px solid #dee2e6;
+        }
+        .legend-item {
+            display: inline-block;
+            margin-right: 20px;
+            padding: 5px 10px;
+        }
+        .deletion-legend {
+            color: #dc3545;
+            text-decoration: line-through;
+            font-weight: bold;
+        }
+        .insertion-legend {
+            color: #0066cc;
+            font-weight: bold;
+        }
+        .info-box {
+            background: #e7f3ff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+            border-left: 4px solid #2196F3;
+        }
+        .comparison-content {
+            margin: 20px 0;
+            max-height: 600px;
+            overflow-y: auto;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 10px;
+        }
+        .line {
+            margin: 8px 0;
+            padding: 8px;
+            font-family: monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            border-left: 3px solid transparent;
+        }
+        .line-number {
+            color: #999;
+            margin-right: 10px;
+            font-size: 12px;
+            user-select: none;
+        }
+        .deleted {
+            background: #ffe6e6;
+            border-left-color: #dc3545;
+        }
+        .deleted .content {
+            color: #dc3545;
+            text-decoration: line-through;
+        }
+        .inserted {
+            background: #e6f0ff;
+            border-left-color: #0066cc;
+        }
+        .inserted .content {
+            color: #0066cc;
+            font-weight: bold;
+        }
+        .unchanged {
+            background: #ffffff;
+            border-left-color: #28a745;
+        }
+        .marker {
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        .deleted .marker {
+            color: #dc3545;
+        }
+        .inserted .marker {
+            color: #0066cc;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 2px 6px;
+            margin-left: 10px;
+            border-radius: 3px;
+            font-size: 11px;
+            font-weight: normal;
+        }
+        .badge-deleted {
+            background: #dc3545;
+            color: white;
+        }
+        .badge-inserted {
+            background: #0066cc;
+            color: white;
+        }
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            text-align: center;
+            border-top: 3px solid;
+        }
+        .card-deletions {
+            border-top-color: #dc3545;
+        }
+        .card-insertions {
+            border-top-color: #0066cc;
+        }
+        .card-quality {
+            border-top-color: #ffc107;
+        }
+        .card-number {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .quality-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .quality-high {
+            background: #28a745;
+            color: white;
+        }
+        .quality-medium {
+            background: #ffc107;
+            color: #333;
+        }
+        .quality-low {
+            background: #dc3545;
+            color: white;
+        }
+        .button {
+            background-color: #2196F3;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 5px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .button-docx {
+            background-color: #28a745;
+        }
+        .button-docx:hover {
+            background-color: #218838;
+        }
+        .button:hover {
+            background-color: #0b7dda;
+        }
+        hr {
+            margin: 20px 0;
+            border: 0;
+            border-top: 1px solid #dee2e6;
+        }
+        .file-info {
+            background: #f8f9fa;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>📄 Document Quality Review Report</h2>
+            <p><strong>File Name:</strong> JCHF_103108_tud.docx</p>
+            <p><strong>Base Name:</strong> JCHF_103108</p>
+            <p><strong>Comparison Date:</strong> 2026-04-26 16:34:38</p>
+        </div>
+        
+        <div class="note">
+            <strong>ℹ️ Note:</strong> Metadata, headers, formatting markers, and coversheet content have been excluded from this comparison
+        </div>
+        
+        <div class="legend">
+            <strong>Legend:</strong>
+            <span class="legend-item"><span class="deletion-legend">✗ Red with Strikethrough</span> = Deleted from OLD document</span>
+            <span class="legend-item"><span class="insertion-legend">✓ Blue Bold</span> = Inserted into NEW document</span>
+        </div>
+        
+        <div class="summary-cards">
+            <div class="card card-deletions">
+                <h3>📉 Deletions</h3>
+                <div class="card-number">85</div>
+                <div>paragraphs removed</div>
+                <small>(24.1% of content)</small>
+            </div>
+            <div class="card card-insertions">
+                <h3>📈 Insertions</h3>
+                <div class="card-number">83</div>
+                <div>paragraphs added</div>
+                <small>(23.5% of content)</small>
+            </div>
+            <div class="card card-quality">
+                <h3>⭐ Quality Score</h3>
+                <div class="card-number">0%</div>
+                <div class="quality-badge quality-low">Low Quality</div>
+            </div>
+        </div>
+        
+        <div class="info-box">
+            <strong>📊 Comparison Summary:</strong><br>
+            • Total Changes: 168 (47.6% of content)<br>
+            • Unchanged Paragraphs: 185<br>
+            • Total Paragraphs Analyzed: 353
+        </div>
+        
+        <div class="file-info">
+            <strong>📁 Download Options:</strong>
+            <a href="compare_JCHF_103108_20260426_163436.docx" class="button button-docx" download style="margin-left: 10px;">📥 Download Comparison DOCX</a>
+            <span style="margin-left: 10px; font-size: 12px; color: #666;">(Microsoft Word document with tracked changes)</span>
+        </div>
+        
+        <h3>📄 Detailed Comparison (Original Content with Tracked Changes)</h3>
+        <hr>
+        <div class="comparison-content">
+
+            <div class="line unchanged">
+                <span class="line-number">[1]</span>
+                <span class="content">Benyoucef et al</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[2]</span>
+                <span class="content">Insurance Type and Heart Failure Outcomes</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[3]</span>
+                <span class="content">Insurance Type Is Associated With Management and Outcomes in Young Adults Hospitalized With Heart Failure</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[4]</span>
+                <span class="marker">✗</span>
+                <span class="content">Wacim Benyoucef, BA,a Vi-Anh Hoang, BS,b,c R.J. Waken, PhD,d,e Karen E. Joynt Maddox, MD, MPH,c,e,f Erin D. Solomon, PhD,b Gmerice Hammond, MD, MPHc,e,f</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[5]</span>
+                <span class="marker">✓</span>
+                <span class="content">Wacim Benyoucef, BA, Vi-Anh Hoang, BS,, R.J. Waken, PhD,, Karen E. Joynt Maddox, MD, MPH,,, Erin D. Solomon, PhD, Gmerice Hammond, MD, MPH,,</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[6]</span>
+                <span class="content">From the</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[7]</span>
+                <span class="content">aSchool of Medicine, University of Missouri, Columbia, Missouri, USA;</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[8]</span>
+                <span class="content">bDivision of General Medicine and Geriatrics, School of Medicine, Washington University, St Louis, Missouri, USA;</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[9]</span>
+                <span class="content">cDivision of Cardiology, School of Medicine, Washington University, St. Louis, Missouri, USA;</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[10]</span>
+                <span class="content">dInstitute of Informatics, Data Science, and Biostatistics, School of Medicine, Washington University, St. Louis, Missouri, USA;</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[11]</span>
+                <span class="content">eCenter for Advancing Health Services, Policy and Economics Research, School of Medicine, Washington University, St. Louis, Missouri, USA; and the</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[12]</span>
+                <span class="content">fInstitute of Clinical and Translational Sciences, School of Medicine, Washington University, St. Louis, Missouri, USA.</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[13]</span>
+                <span class="content">Manuscript received October 14, 2025; revised manuscript received March 27, 2026, accepted April 15, 2026.</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[14]</span>
+                <span class="marker">✗</span>
+                <span class="content">Address for correspondence: Dr Gmerice Hammond, Division of Cardiology, School of Medicine, Washington University, 600 South Euclid Avenue, St. Louis, Missouri 63110, USA. E-mail: ghammond@wustl.edu.</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[15]</span>
+                <span class="marker">✓</span>
+                <span class="content">Address for correspondence: Dr Gmerice Hammond, Division of Cardiology, School of Medicine, Washington University, 600 South Euclid Avenue, St. Louis, Missouri 63110, USA. E-mail: .</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[16]</span>
+                <span class="content">Abbreviations and Acronyms:</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[17]</span>
+                <span class="content">CRT = cardiac resynchronization therapy</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[18]</span>
+                <span class="content">ECMO = extracorporeal membrane oxygenation</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[19]</span>
+                <span class="content">HF = heart failure</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[20]</span>
+                <span class="content">IABP = intra-aortic balloon pump</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[21]</span>
+                <span class="content">ICD = implantable cardioverter-defibrillator</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[22]</span>
+                <span class="content">PLVAD = percutaneous left ventricular assist device</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[23]</span>
+                <span class="content">PPM = permanent pacemaker</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[24]</span>
+                <span class="content">What is the clinical question being addressed?</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[25]</span>
+                <span class="content">For young adults hospitalized with HF, what are the management and outcomes of Medicaid beneficiaries compared with privately insured individuals?</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[26]</span>
+                <span class="content">What is the main finding?</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[27]</span>
+                <span class="content">Medicaid beneficiaries experienced significantly worse in-hospital outcomes and lower utilization of advanced therapies compared with their privately insured counterparts.</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[28]</span>
+                <span class="marker">✗</span>
+                <span class="content">Heart failure (HF) hospitalizations and mortality have increased in young adults in recent years, yet this population has been understudied.1 Insurance may influence both access to advanced therapies ...</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[29]</span>
+                <span class="marker">✗</span>
+                <span class="content">Methods</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[30]</span>
+                <span class="marker">✗</span>
+                <span class="content">We conducted a retrospective cohort study using data from the NIS (National Inpatient Sample) from 2016 to 2021.4 We included young adults aged 18 to 45 years hospitalized with a primary diagnosis of ...</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[31]</span>
+                <span class="marker">✓</span>
+                <span class="content">Heart failure (HF) hospitalizations and mortality have increased in young adults in recent years, yet this population has been understudied. Insurance may influence both access to advanced therapies a...</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[32]</span>
+                <span class="marker">✓</span>
+                <span class="content">Methods materials-methods</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[33]</span>
+                <span class="marker">✓</span>
+                <span class="content">We conducted a retrospective cohort study using data from the NIS (National Inpatient Sample) from 2016 to 2021. We included young adults aged 18 to 45 years hospitalized with a primary diagnosis of H...</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[34]</span>
+                <span class="content">The primary outcome was in-hospital mortality. Secondary outcomes included use of advanced therapies (implantable cardioverter-defibrillator [ICD], cardiac resynchronization therapy [CRT], permanent p...</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[35]</span>
+                <span class="marker">✗</span>
+                <span class="content">We analyzed continuous outcomes using Kruskal-Wallis tests and binary outcomes using Fisher’s exact tests. We used generalized estimating equations to fit generalized linear models, adjusted for age, ...</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[36]</span>
+                <span class="marker">✓</span>
+                <span class="content">We analyzed continuous outcomes using Kruskal-Wallis tests and binary outcomes using Fisher’s exact tests. We used generalized estimating equations to fit generalized linear models, adjusted for age, ...</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[37]</span>
+                <span class="content">We used R version 4.4.1 (R Project for Statistical Computing). A value of P &lt; 0.05 was considered statistically significant for our primary outcome, with the secondary outcomes using a Bonferroni-c...</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[38]</span>
+                <span class="marker">✗</span>
+                <span class="content">Results</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[39]</span>
+                <span class="marker">✗</span>
+                <span class="content">Among 39,428 HF hospitalizations in young adults, 26,367 were Medicaid beneficiaries, and 13,061 were privately insured patients. The Medicaid beneficiaries were younger, less often White, and more of...</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[40]</span>
+                <span class="marker">✗</span>
+                <span class="content">After multivariable adjustment (Table 1), the Medicaid beneficiaries had higher odds of in-hospital mortality and longer length of stay compared with privately insured individuals. Medicaid beneficiar...</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[41]</span>
+                <span class="marker">✗</span>
+                <span class="content">Discussion</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[42]</span>
+                <span class="marker">✓</span>
+                <span class="content">Results results</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[43]</span>
+                <span class="marker">✓</span>
+                <span class="content">Among 39,428 HF hospitalizations in young adults, 26,367 were Medicaid beneficiaries, and 13,061 were privately insured patients. The Medicaid beneficiaries were younger, less often White, and more of...</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[44]</span>
+                <span class="marker">✓</span>
+                <span class="content">After multivariable adjustment (), the Medicaid beneficiaries had higher odds of in-hospital mortality and longer length of stay compared with privately insured individuals. Medicaid beneficiaries wer...</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[45]</span>
+                <span class="marker">✓</span>
+                <span class="content">Discussion discussion</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[46]</span>
+                <span class="content">In this nationally representative cohort of young adults hospitalized with HF, Medicaid beneficiaries experienced significantly worse in-hospital outcomes and lower use of advanced therapies compared ...</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[47]</span>
+                <span class="marker">✗</span>
+                <span class="content">Our findings build on a growing body of published reports documenting inequities in HF care and outcomes by insurance type. Previous studies have shown that Medicaid beneficiaries with HF face higher ...</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[48]</span>
+                <span class="marker">✗</span>
+                <span class="content">The differences in access to advanced therapies were similarly stark. Medicaid beneficiaries hospitalized with HF were significantly less likely to receive short-term mechanical circulatory support, L...</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[49]</span>
+                <span class="marker">✓</span>
+                <span class="content">Our findings build on a growing body of published reports documenting inequities in HF care and outcomes by insurance type. Previous studies have shown that Medicaid beneficiaries with HF face higher ...</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[50]</span>
+                <span class="marker">✓</span>
+                <span class="content">The differences in access to advanced therapies were similarly stark. Medicaid beneficiaries hospitalized with HF were significantly less likely to receive short-term mechanical circulatory support, L...</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[51]</span>
+                <span class="content">These disparities are likely multifactorial, reflecting a combination of delayed presentation, differential triaging, implicit bias, and institutional resource constraints. The severity of the impact ...</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[52]</span>
+                <span class="content">The finding that Medicaid beneficiaries had longer lengths of stay despite fewer interventions and lower charges raise concerns about care fragmentation and delayed discharge planning potentially due ...</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[53]</span>
+                <span class="content">Our study reinforces that insurance expansion, while essential, is insufficient to guarantee equitable access to HF care. Structural reforms that improve Medicaid reimbursement, standardize hospital d...</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[54]</span>
+                <span class="content">Study limitations</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[55]</span>
+                <span class="content">This analysis shares limitations inherent to the use of a large administrative database that lacks detailed clinical information such as HF phenotype, severity, hemodynamics, and guideline-directed me...</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[56]</span>
+                <span class="marker">✗</span>
+                <span class="content">Conclusions</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[57]</span>
+                <span class="marker">✓</span>
+                <span class="content">Conclusions conclusion</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[58]</span>
+                <span class="content">Our findings of disparities among young adult Medicaid beneficiaries with HF emphasize the need for policy and systematic reforms that ensure equitable access to high-quality HF care beyond insurance ...</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[59]</span>
+                <span class="content">Funding Support and Author Disclosures</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[60]</span>
+                <span class="content">This research was supported by the Washington University in St. Louis Summer Research Diversity Program in Cardiovascular Disease and Hematology (RADIANCE) program of the National Heart Lung and Blood...</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[61]</span>
+                <span class="content">References</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[62]</span>
+                <span class="content">1. Jain V, Minhas AMK, Khan SU, et al. Trends in HF hospitalizations among young adults in the United States from 2004 to 2018. JACC Heart Fail. 2022;10(5):350-362. doi:10.1016/j.jchf.2022.01.021</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[63]</span>
+                <span class="content">2. Thakkar S, Majmundar M, Kumar A, et al. Comparison of management and outcomes of acute heart failure hospitalization in Medicaid beneficiaries versus privately insured individuals. Am J Cardiol. 20...</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[64]</span>
+                <span class="content">3. Roby DH. Evidence from early state Medicaid expansions demonstrates that uneven state implementation harms childless young adults. J Adolesc Health. 2020;67(3):319-320. doi:10.1016/j.jadohealth.202...</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[65]</span>
+                <span class="marker">✗</span>
+                <span class="content">4. National Inpatient Sample (NIS). Agency for Healthcare Research and Quality. Healthcare Cost &amp; Utilization Project (H-CUP). Accessed April 24, 2026. https://hcup-us.ahrq.gov/db/nation/nis/nisdb...</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[66]</span>
+                <span class="marker">✓</span>
+                <span class="content">4. National Inpatient Sample (NIS). Agency for Healthcare Research and Quality. Healthcare Cost &amp; Utilization Project (H-CUP). Accessed April 24, 2026.</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[67]</span>
+                <span class="content">5. Hammond G, Johnston K, Huang K, et al. Social determinants of health improve predictive accuracy of clinical risk models for cardiovascular hospitalization, annual cost, and death. Circ Cardiovasc ...</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[68]</span>
+                <span class="content">6. Wang X, Luke AA, Vader JM, et al. Disparities and impact of Medicaid expansion on left ventricular assist device implantation and outcomes. Circ Cardiovasc Qual Outcomes. 2020;13(6):e006284. doi:10...</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[69]</span>
+                <span class="marker">✗</span>
+                <span class="content">Table 1 Baseline Characteristics and In-Hospital Outcomes and Procedures for HF Hospitalizations Across Medicaid and Private Insurance</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[70]</span>
+                <span class="marker">✓</span>
+                <span class="content">TABLE 1 Baseline Characteristics and In-Hospital Outcomes and Procedures for HF Hospitalizations Across Medicaid and Private Insurance</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[71]</span>
+                <span class="content">Values are n (%), mean ± SD, or median (IQR), unless otherwise indicated. The reference group is private insurance. Adjusted for age, sex, race, hospital size, hospital location, hospital region, hype...</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[72]</span>
+                <span class="content">CRT = cardiac resynchronization therapy; ECMO = extracorporeal membrane oxygenation; IABP = intra-aortic balloon pump; ICD = implantable cardioverter-defibrillator; LVAD = left ventricular assist devi...</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[73]</span>
+                <span class="marker">✗</span>
+                <span class="content">Medicaid</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[74]</span>
+                <span class="marker">✗</span>
+                <span class="content">(n = 26,367)</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[75]</span>
+                <span class="marker">✗</span>
+                <span class="content">Private Insurance</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[76]</span>
+                <span class="marker">✗</span>
+                <span class="content">(n = 13,061)</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[77]</span>
+                <span class="marker">✓</span>
+                <span class="content">Medicaid (n = 26,367)</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[78]</span>
+                <span class="marker">✓</span>
+                <span class="content">Private Insurance (n = 13,061)</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[79]</span>
+                <span class="content">P Value</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[80]</span>
+                <span class="marker">✗</span>
+                <span class="content">Age, y</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[81]</span>
+                <span class="marker">✓</span>
+                <span class="content">Age, y rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[82]</span>
+                <span class="content">37.53 ± 6.05</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[83]</span>
+                <span class="content">38.10 ± 6.05</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[84]</span>
+                <span class="content">&lt;0.001</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[85]</span>
+                <span class="marker">✗</span>
+                <span class="content">Sex</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[86]</span>
+                <span class="marker">✗</span>
+                <span class="content">&lt;0.001</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[87]</span>
+                <span class="marker">✗</span>
+                <span class="content">Male</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[88]</span>
+                <span class="marker">✓</span>
+                <span class="content">Sex rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[89]</span>
+                <span class="marker">✓</span>
+                <span class="content">&lt;0.001</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[90]</span>
+                <span class="marker">✓</span>
+                <span class="content">Male rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[91]</span>
+                <span class="content">15,701 (59.5)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[92]</span>
+                <span class="content">8,691 (66.5)</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[93]</span>
+                <span class="marker">✗</span>
+                <span class="content">Female</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[94]</span>
+                <span class="marker">✓</span>
+                <span class="content">Female rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[95]</span>
+                <span class="content">10,666 (40.5)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[96]</span>
+                <span class="content">4,370 (33.5)</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[97]</span>
+                <span class="marker">✗</span>
+                <span class="content">Race</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[98]</span>
+                <span class="marker">✗</span>
+                <span class="content">&lt;0.001</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[99]</span>
+                <span class="marker">✗</span>
+                <span class="content">White</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[100]</span>
+                <span class="marker">✓</span>
+                <span class="content">Race rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[101]</span>
+                <span class="marker">✓</span>
+                <span class="content">&lt;0.001</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[102]</span>
+                <span class="marker">✓</span>
+                <span class="content">White rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[103]</span>
+                <span class="content">7,709 (29.2)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[104]</span>
+                <span class="content">5,140 (39.4)</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[105]</span>
+                <span class="marker">✗</span>
+                <span class="content">Black</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[106]</span>
+                <span class="marker">✓</span>
+                <span class="content">Black rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[107]</span>
+                <span class="content">12,436 (47.2)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[108]</span>
+                <span class="content">5,430 (41.6)</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[109]</span>
+                <span class="marker">✗</span>
+                <span class="content">Hispanic</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[110]</span>
+                <span class="marker">✓</span>
+                <span class="content">Hispanic rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[111]</span>
+                <span class="content">4,312 (16.4)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[112]</span>
+                <span class="content">1,479 (11.3)</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[113]</span>
+                <span class="marker">✗</span>
+                <span class="content">Asian or Pacific Islander</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[114]</span>
+                <span class="marker">✓</span>
+                <span class="content">Asian or Pacific Islander rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[115]</span>
+                <span class="content">827 (3.1)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[116]</span>
+                <span class="content">544 (4.2)</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[117]</span>
+                <span class="marker">✗</span>
+                <span class="content">Native American</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[118]</span>
+                <span class="marker">✓</span>
+                <span class="content">Native American rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[119]</span>
+                <span class="content">374 (1.4)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[120]</span>
+                <span class="content">86 (0.7)</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[121]</span>
+                <span class="marker">✗</span>
+                <span class="content">Other</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[122]</span>
+                <span class="marker">✓</span>
+                <span class="content">Other rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[123]</span>
+                <span class="content">709 (2.7)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[124]</span>
+                <span class="content">382 (2.9)</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[125]</span>
+                <span class="marker">✗</span>
+                <span class="content">Comorbidities</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[126]</span>
+                <span class="marker">✗</span>
+                <span class="content">Hypertension</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[127]</span>
+                <span class="marker">✓</span>
+                <span class="content">Comorbidities rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[128]</span>
+                <span class="marker">✓</span>
+                <span class="content">Hypertension rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[129]</span>
+                <span class="content">21,614 (82.0)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[130]</span>
+                <span class="content">10,467 (80.1)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[131]</span>
+                <span class="content">&lt;0.001</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[132]</span>
+                <span class="marker">✗</span>
+                <span class="content">Cardiac arrhythmias</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[133]</span>
+                <span class="marker">✓</span>
+                <span class="content">Cardiac arrhythmias rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[134]</span>
+                <span class="content">6,792 (25.8)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[135]</span>
+                <span class="content">3,723 (28.5)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[136]</span>
+                <span class="content">&lt;0.001</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[137]</span>
+                <span class="marker">✗</span>
+                <span class="content">Renal failure</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[138]</span>
+                <span class="marker">✓</span>
+                <span class="content">Renal failure rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[139]</span>
+                <span class="content">9,960 (37.8)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[140]</span>
+                <span class="content">4,424 (33.9)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[141]</span>
+                <span class="content">&lt;0.001</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[142]</span>
+                <span class="marker">✗</span>
+                <span class="content">Coronary artery disease</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[143]</span>
+                <span class="marker">✓</span>
+                <span class="content">Coronary artery disease rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[144]</span>
+                <span class="content">4,329 (16.4)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[145]</span>
+                <span class="content">2,089 (16.0)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[146]</span>
+                <span class="content">0.29</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[147]</span>
+                <span class="marker">✗</span>
+                <span class="content">Diabetes</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[148]</span>
+                <span class="marker">✓</span>
+                <span class="content">Diabetes rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[149]</span>
+                <span class="content">9,008 (34.2)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[150]</span>
+                <span class="content">4,350 (33.3)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[151]</span>
+                <span class="content">0.092</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[152]</span>
+                <span class="marker">✗</span>
+                <span class="content">Chronic pulmonary disease</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[153]</span>
+                <span class="marker">✓</span>
+                <span class="content">Chronic pulmonary disease rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[154]</span>
+                <span class="content">7,112 (27.0)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[155]</span>
+                <span class="content">2,520 (19.3)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[156]</span>
+                <span class="content">&lt;0.001</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[157]</span>
+                <span class="marker">✗</span>
+                <span class="content">Fluid and electrolyte disorders</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[158]</span>
+                <span class="marker">✓</span>
+                <span class="content">Fluid and electrolyte disorders rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[159]</span>
+                <span class="content">9,844 (37.3)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[160]</span>
+                <span class="content">4,556 (34.9)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[161]</span>
+                <span class="content">&lt;0.001</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[162]</span>
+                <span class="marker">✗</span>
+                <span class="content">Valvular disease</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[163]</span>
+                <span class="marker">✓</span>
+                <span class="content">Valvular disease rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[164]</span>
+                <span class="content">5,105 (19.4)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[165]</span>
+                <span class="content">2,450 (18.8)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[166]</span>
+                <span class="content">0.156</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[167]</span>
+                <span class="marker">✗</span>
+                <span class="content">Obesity</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[168]</span>
+                <span class="marker">✓</span>
+                <span class="content">Obesity rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[169]</span>
+                <span class="content">11,085 (42.0)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[170]</span>
+                <span class="content">6,453 (49.4)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[171]</span>
+                <span class="content">&lt;0.001</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[172]</span>
+                <span class="marker">✗</span>
+                <span class="content">Pulmonary circulation disorder</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[173]</span>
+                <span class="marker">✓</span>
+                <span class="content">Pulmonary circulation disorder rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[174]</span>
+                <span class="content">5,609 (21.3)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[175]</span>
+                <span class="content">2,646 (20.3)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[176]</span>
+                <span class="content">0.021</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[177]</span>
+                <span class="marker">✗</span>
+                <span class="content">Peripheral vascular disease</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[178]</span>
+                <span class="marker">✓</span>
+                <span class="content">Peripheral vascular disease rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[179]</span>
+                <span class="content">3,390 (12.9)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[180]</span>
+                <span class="content">1,443 (11.0)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[181]</span>
+                <span class="content">&lt;0.001</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[182]</span>
+                <span class="marker">✗</span>
+                <span class="content">Depression</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[183]</span>
+                <span class="marker">✓</span>
+                <span class="content">Depression rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[184]</span>
+                <span class="content">3,057 (11.6)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[185]</span>
+                <span class="content">1,229 (9.4)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[186]</span>
+                <span class="content">&lt;0.001</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[187]</span>
+                <span class="marker">✗</span>
+                <span class="content">Coagulopathy</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[188]</span>
+                <span class="marker">✓</span>
+                <span class="content">Coagulopathy rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[189]</span>
+                <span class="content">1,476 (5.6)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[190]</span>
+                <span class="content">749 (5.7)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[191]</span>
+                <span class="content">0.596</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[192]</span>
+                <span class="marker">✗</span>
+                <span class="content">Lifestyle factors</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[193]</span>
+                <span class="marker">✗</span>
+                <span class="content">Tobacco use</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[194]</span>
+                <span class="marker">✓</span>
+                <span class="content">Lifestyle factors rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[195]</span>
+                <span class="marker">✓</span>
+                <span class="content">Tobacco use rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[196]</span>
+                <span class="content">6,269 (23.8)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[197]</span>
+                <span class="content">2,676 (20.5)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[198]</span>
+                <span class="content">&lt;0.001</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[199]</span>
+                <span class="marker">✗</span>
+                <span class="content">Alcohol abuse</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[200]</span>
+                <span class="marker">✓</span>
+                <span class="content">Alcohol abuse rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[201]</span>
+                <span class="content">2,410 (9.1)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[202]</span>
+                <span class="content">904 (6.9)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[203]</span>
+                <span class="content">&lt;0.001</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[204]</span>
+                <span class="marker">✗</span>
+                <span class="content">Drug abuse</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[205]</span>
+                <span class="marker">✓</span>
+                <span class="content">Drug abuse rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[206]</span>
+                <span class="content">6,971 (26.4)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[207]</span>
+                <span class="content">1,178 (9.0)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[208]</span>
+                <span class="content">&lt;0.001</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[209]</span>
+                <span class="marker">✗</span>
+                <span class="content">Hospital characteristics</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[210]</span>
+                <span class="marker">✗</span>
+                <span class="content">Bed size</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[211]</span>
+                <span class="marker">✗</span>
+                <span class="content">&lt;0.001</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[212]</span>
+                <span class="marker">✗</span>
+                <span class="content">Small</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[213]</span>
+                <span class="marker">✓</span>
+                <span class="content">Hospital characteristics rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[214]</span>
+                <span class="marker">✓</span>
+                <span class="content">Bed size rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[215]</span>
+                <span class="marker">✓</span>
+                <span class="content">&lt;0.001</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[216]</span>
+                <span class="marker">✓</span>
+                <span class="content">Small rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[217]</span>
+                <span class="content">4,644 (17.6)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[218]</span>
+                <span class="content">2,409 (18.4)</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[219]</span>
+                <span class="marker">✗</span>
+                <span class="content">Medium</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[220]</span>
+                <span class="marker">✓</span>
+                <span class="content">Medium rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[221]</span>
+                <span class="content">6,847 (26.0)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[222]</span>
+                <span class="content">3,578 (27.4)</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[223]</span>
+                <span class="marker">✗</span>
+                <span class="content">Large</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[224]</span>
+                <span class="marker">✓</span>
+                <span class="content">Large rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[225]</span>
+                <span class="content">14,876 (56.4)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[226]</span>
+                <span class="content">7,074 (54.2)</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[227]</span>
+                <span class="marker">✗</span>
+                <span class="content">Location</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[228]</span>
+                <span class="marker">✓</span>
+                <span class="content">Location rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[229]</span>
+                <span class="content">0.32</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[230]</span>
+                <span class="marker">✗</span>
+                <span class="content">Rural</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[231]</span>
+                <span class="marker">✓</span>
+                <span class="content">Rural rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[232]</span>
+                <span class="content">1,579 (6.0)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[233]</span>
+                <span class="content">733 (5.6)</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[234]</span>
+                <span class="marker">✗</span>
+                <span class="content">Urban, nonteaching</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[235]</span>
+                <span class="marker">✓</span>
+                <span class="content">Urban, nonteaching rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[236]</span>
+                <span class="content">4,736 (18.0)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[237]</span>
+                <span class="content">2,366 (18.1)</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[238]</span>
+                <span class="marker">✗</span>
+                <span class="content">Urban, teaching</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[239]</span>
+                <span class="marker">✓</span>
+                <span class="content">Urban, teaching rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[240]</span>
+                <span class="content">20,052 (76.0)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[241]</span>
+                <span class="content">9,962 (76.3)</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[242]</span>
+                <span class="marker">✗</span>
+                <span class="content">Region</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[243]</span>
+                <span class="marker">✗</span>
+                <span class="content">&lt;0.001</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[244]</span>
+                <span class="marker">✗</span>
+                <span class="content">Northeast</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[245]</span>
+                <span class="marker">✓</span>
+                <span class="content">Region rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[246]</span>
+                <span class="marker">✓</span>
+                <span class="content">&lt;0.001</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[247]</span>
+                <span class="marker">✓</span>
+                <span class="content">Northeast rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[248]</span>
+                <span class="content">3,327 (12.6)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[249]</span>
+                <span class="content">1,657 (12.7)</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[250]</span>
+                <span class="marker">✗</span>
+                <span class="content">Midwest</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[251]</span>
+                <span class="marker">✓</span>
+                <span class="content">Midwest rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[252]</span>
+                <span class="content">5,224 (19.8)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[253]</span>
+                <span class="content">2,655 (20.3)</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[254]</span>
+                <span class="marker">✗</span>
+                <span class="content">South</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[255]</span>
+                <span class="marker">✓</span>
+                <span class="content">South rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[256]</span>
+                <span class="content">10,024 (38.0)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[257]</span>
+                <span class="content">6,557 (50.2)</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[258]</span>
+                <span class="marker">✗</span>
+                <span class="content">West</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[259]</span>
+                <span class="marker">✓</span>
+                <span class="content">West rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[260]</span>
+                <span class="content">7,792 (29.6)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[261]</span>
+                <span class="content">2,192 (16.8)</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[262]</span>
+                <span class="marker">✗</span>
+                <span class="content">Unadjusted outcome</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[263]</span>
+                <span class="marker">✗</span>
+                <span class="content">Total charges, $</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[264]</span>
+                <span class="marker">✓</span>
+                <span class="content">Unadjusted outcome rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[265]</span>
+                <span class="marker">✓</span>
+                <span class="content">Total charges, $ rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[266]</span>
+                <span class="content">35,234 (43,476)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[267]</span>
+                <span class="content">36,728 (44,785)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[268]</span>
+                <span class="content">&lt;0.001</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[269]</span>
+                <span class="marker">✗</span>
+                <span class="content">Length of stay, d</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[270]</span>
+                <span class="marker">✓</span>
+                <span class="content">Length of stay, d rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[271]</span>
+                <span class="content">4 (4)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[272]</span>
+                <span class="content">4 (4)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[273]</span>
+                <span class="content">&lt;0.001</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[274]</span>
+                <span class="marker">✗</span>
+                <span class="content">In-hospital mortality, %</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[275]</span>
+                <span class="marker">✓</span>
+                <span class="content">In-hospital mortality, % rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[276]</span>
+                <span class="content">1.4</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[277]</span>
+                <span class="content">1.2</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[278]</span>
+                <span class="content">&lt;0.001</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[279]</span>
+                <span class="marker">✗</span>
+                <span class="content">ICD/CRT/PPM</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[280]</span>
+                <span class="marker">✓</span>
+                <span class="content">ICD/CRT/PPM rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[281]</span>
+                <span class="content">1.9</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[282]</span>
+                <span class="content">2.0</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[283]</span>
+                <span class="content">&lt;0.001</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[284]</span>
+                <span class="marker">✗</span>
+                <span class="content">IABP/PLVAD/ECMO</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[285]</span>
+                <span class="marker">✓</span>
+                <span class="content">IABP/PLVAD/ECMO rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[286]</span>
+                <span class="content">1.0</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[287]</span>
+                <span class="content">2.0</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[288]</span>
+                <span class="content">&lt;0.001</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[289]</span>
+                <span class="marker">✗</span>
+                <span class="content">Coronary angiography</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[290]</span>
+                <span class="marker">✓</span>
+                <span class="content">Coronary angiography rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[291]</span>
+                <span class="content">9.7</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[292]</span>
+                <span class="content">18.6</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[293]</span>
+                <span class="content">&lt;0.001</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[294]</span>
+                <span class="marker">✗</span>
+                <span class="content">LVAD</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[295]</span>
+                <span class="marker">✓</span>
+                <span class="content">LVAD rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[296]</span>
+                <span class="content">0.6</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[297]</span>
+                <span class="content">1.2</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[298]</span>
+                <span class="content">&lt;0.001</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[299]</span>
+                <span class="marker">✗</span>
+                <span class="content">Heart transplant</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[300]</span>
+                <span class="marker">✓</span>
+                <span class="content">Heart transplant rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[301]</span>
+                <span class="content">0.3</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[302]</span>
+                <span class="content">0.9</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[303]</span>
+                <span class="content">&lt;0.001</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[304]</span>
+                <span class="marker">✗</span>
+                <span class="content">Adjusted Outcome</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[305]</span>
+                <span class="marker">✓</span>
+                <span class="content">Adjusted Outcome rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[306]</span>
+                <span class="content">OR (95% CI)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[307]</span>
+                <span class="content">OR (95% CI)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[308]</span>
+                <span class="content">P Value</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[309]</span>
+                <span class="marker">✗</span>
+                <span class="content">In-hospital mortality,</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[310]</span>
+                <span class="marker">✓</span>
+                <span class="content">In-hospital mortality, rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[311]</span>
+                <span class="content">1.28 (1.03-1.57)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[312]</span>
+                <span class="content">1.28 (1.03-1.57)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[313]</span>
+                <span class="content">0.027</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[314]</span>
+                <span class="marker">✗</span>
+                <span class="content">IABP/PLVAD/ECMO</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[315]</span>
+                <span class="marker">✓</span>
+                <span class="content">IABP/PLVAD/ECMO rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[316]</span>
+                <span class="content">0.63 (0.51-0.77)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[317]</span>
+                <span class="content">0.63 (0.51-0.77)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[318]</span>
+                <span class="content">&lt;0.001</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[319]</span>
+                <span class="marker">✗</span>
+                <span class="content">ICD/CRT/PPM</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[320]</span>
+                <span class="marker">✓</span>
+                <span class="content">ICD/CRT/PPM rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[321]</span>
+                <span class="content">1.14 (0.97-1.35)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[322]</span>
+                <span class="content">1.14 (0.97-1.35)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[323]</span>
+                <span class="content">0.113</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[324]</span>
+                <span class="marker">✗</span>
+                <span class="content">Coronary angiography</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[325]</span>
+                <span class="marker">✓</span>
+                <span class="content">Coronary angiography rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[326]</span>
+                <span class="content">0.54 (0.50-0.57)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[327]</span>
+                <span class="content">0.54 (0.50-0.57)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[328]</span>
+                <span class="content">&lt;0.001</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[329]</span>
+                <span class="marker">✗</span>
+                <span class="content">LVAD</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[330]</span>
+                <span class="marker">✓</span>
+                <span class="content">LVAD rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[331]</span>
+                <span class="content">0.62 (0.48-0.81)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[332]</span>
+                <span class="content">0.62 (0.48-0.81)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[333]</span>
+                <span class="content">&lt;0.001</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[334]</span>
+                <span class="marker">✗</span>
+                <span class="content">Heart transplant</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[335]</span>
+                <span class="marker">✓</span>
+                <span class="content">Heart transplant rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[336]</span>
+                <span class="content">0.42 (0.30-0.57)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[337]</span>
+                <span class="content">0.42 (0.30-0.57)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[338]</span>
+                <span class="content">&lt;0.001</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[339]</span>
+                <span class="marker">✗</span>
+                <span class="content">Adjusted Outcome</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[340]</span>
+                <span class="marker">✓</span>
+                <span class="content">Adjusted Outcome rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[341]</span>
+                <span class="content">RR (95% CI)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[342]</span>
+                <span class="content">RR (95% CI)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[343]</span>
+                <span class="content">P Value</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[344]</span>
+                <span class="marker">✗</span>
+                <span class="content">Length of stay</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[345]</span>
+                <span class="marker">✓</span>
+                <span class="content">Length of stay rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[346]</span>
+                <span class="content">1.03 (1.01-1.05)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[347]</span>
+                <span class="content">1.03 (1.01-1.05)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[348]</span>
+                <span class="content">0.0067</span>
+            </div>
+            <div class="line deleted">
+                <span class="line-number">[349]</span>
+                <span class="marker">✗</span>
+                <span class="content">Total charges</span>
+                <span class="status-badge badge-deleted">REPLACED - DELETED</span>
+            </div>
+            <div class="line inserted">
+                <span class="line-number">[350]</span>
+                <span class="marker">✓</span>
+                <span class="content">Total charges rowhead</span>
+                <span class="status-badge badge-inserted">REPLACED - INSERTED</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[351]</span>
+                <span class="content">0.89 (0.85-0.93)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[352]</span>
+                <span class="content">0.89 (0.85-0.93)</span>
+            </div>
+            <div class="line unchanged">
+                <span class="line-number">[353]</span>
+                <span class="content">&lt;0.001</span>
+            </div>
+        </div>
+        <hr>
+        <div style="text-align: center; margin-top: 30px;">
+            <button onclick="window.print()" class="button">🖨️ Print Report</button>
+            <a href="main_report.html" class="button">📊 Back to Dashboard</a>
+        </div>
+    </div>
+</body>
+</html>
