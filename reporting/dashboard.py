@@ -44,7 +44,8 @@ class DashboardGenerator:
                 quality_score = result.get('quality_score', 0)
                 quality_level = "High" if quality_score >= 80 else "Medium" if quality_score >= 50 else "Low"
                 quality_display = f'<span class="quality-badge quality-{quality_level.lower()}">{quality_score:.0f}%</span>'
-                actions = f'<a href="{result["report_name"]}" class="view-link" target="_blank">🔍 View Report</a>'
+                report_link = result.get('report_path') or result.get('report_name', '')
+                actions = f'<a href="{report_link}" class="view-link" target="_blank">🔍 View Report</a>'
                 status_text = '<span style="color: #28a745;">✓ Completed</span>'
                 method = result.get('method', 'Unknown')
             elif result['status'] == 'missing':

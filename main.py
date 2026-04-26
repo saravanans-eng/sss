@@ -38,6 +38,36 @@ class ComparisonPipeline:
                 logger.error("No fallback comparator available!")
         
         self.results: List[Dict] = []
+
+    def _find_original_in_old_folder(self, jid: str, aid: str) -> Optional[Path]:
+        """Find original file in OLD folder using strict and normalized AID variants."""
+        aid_variants = [aid]
+        trimmed_aid = aid.rstrip('0')
+
+        if trimmed_aid and trimmed_aid != aid:
+            aid_variants.append(trimmed_aid)
+
+        old_files = [
+            path for path in config.OLD_FOLDER.glob("*.docx")
+            if not path.name.startswith("~$")
+        ]
+
+        # Prefer exact prefix match (e.g., JCHF_10310700* or JCHF_103107*)
+        for candidate_aid in aid_variants:
+            expected_prefix = f"{jid}_{candidate_aid}".upper()
+            for old_file in old_files:
+                if old_file.stem.upper().startswith(expected_prefix):
+                    return old_file
+
+        # Fallback to loose containment in case naming contains extra tokens.
+        jid_upper = jid.upper()
+        for candidate_aid in aid_variants:
+            for old_file in old_files:
+                stem_upper = old_file.stem.upper()
+                if jid_upper in stem_upper and candidate_aid in stem_upper:
+                    return old_file
+
+        return None
     
     def compare_file(self, new_file_path: Path) -> Tuple[bool, Dict]:
         """
@@ -69,6 +99,7 @@ class ComparisonPipeline:
                 error = f"File did not stabilize: {new_file_path.name}"
                 logger.error(error)
                 result['error'] = error
+                self.results.append(result)
                 return False, result
             
             # 2. Parse filename to extract JID/AID
@@ -80,6 +111,7 @@ class ComparisonPipeline:
                 result['status'] = 'missing'
                 result['error'] = parsed.error_message
                 logger.warning(f"Invalid filename format: {parsed.error_message}")
+                self.results.append(result)
                 return False, result
             
             logger.info(f"Parsed: JID={parsed.jid}, AID={parsed.aid}")
@@ -102,10 +134,9 @@ class ComparisonPipeline:
             
             # Fallback to local OLD folder if UNC not found
             if not original_path:
-                # Try to find original in OLD folder
-                old_files = list(config.OLD_FOLDER.glob(f"*{parsed.jid}*{parsed.aid}*"))
-                if old_files:
-                    original_path = old_files[0]
+                # Try to find original in OLD folder (supports trimmed trailing-zero AID)
+                original_path = self._find_original_in_old_folder(parsed.jid, parsed.aid)
+                if original_path:
                     logger.info(f"Found original file in local OLD folder: {original_path.name}")
             
             if not original_path:
@@ -113,6 +144,7 @@ class ComparisonPipeline:
                 error_msg = "Original file not found (UNC not configured and not in OLD folder)"
                 result['error'] = error_msg
                 logger.warning(error_msg)
+                self.results.append(result)
                 return False, result
             
             # 4. Create output directory structure: reports/<JID>/<AID>/
@@ -156,6 +188,7 @@ class ComparisonPipeline:
             
             if not success:
                 result['error'] = error
+                self.results.append(result)
                 return False, result
             
             # 7. Calculate quality score
@@ -164,20 +197,40 @@ class ComparisonPipeline:
             result['quality_score'] = quality_score
             result['status'] = 'success'
             result['report_name'] = f"report_{parsed.jid}_{parsed.aid}_{timestamp}.html"
+            result['report_path'] = str(Path(parsed.jid) / parsed.aid / result['report_name']).replace('\\', '/')
             result['size_kb'] = get_file_size_kb(comparison_docx)
+
+            # Generate a readable DOCX copy for download with explicit insert/delete styling.
+            readable_docx = output_dir / f"readable_comparison_{timestamp}.docx"
+            readable_success, readable_metadata, readable_error = self.fallback_comparator.generate_readable_copy(
+                original_path,
+                new_file_path,
+                readable_docx
+            )
+
+            comparison_download_file = readable_docx.name if readable_success else comparison_docx.name
+            if readable_success:
+                logger.info(f"Readable download DOCX saved: {readable_docx.name}")
+                result['download_docx'] = readable_docx.name
+            else:
+                logger.warning(f"Readable download DOCX could not be generated: {readable_error}")
+                result['download_docx'] = comparison_docx.name
             
             # 8. Generate HTML report
             html_report_path = output_dir / result['report_name']
+            comparison_stats = {
+                'deletions': int(metadata.get('deletions', 0) or 0),
+                'insertions': int(metadata.get('insertions', 0) or 0),
+                'unchanged': int(metadata.get('unchanged', 0) or 0)
+            }
+
             html_content = self.html_generator.generate_report(
                 filename=new_file_path.name,
-                comparison_stats={
-                    'deletions': 5,
-                    'insertions': 3,
-                    'unchanged': 100
-                },
+                comparison_stats=comparison_stats,
                 quality_score=quality_score,
-                comparison_file=comparison_docx.name,
-                metadata=metadata
+                comparison_file=comparison_download_file,
+                metadata=metadata,
+                dashboard_link="../../index.html"
             )
             
             html_report_path.write_text(html_content, encoding='utf-8')

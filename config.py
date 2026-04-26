@@ -47,7 +47,7 @@ WATCH_PATTERNS = ["*.docx"]  # File patterns to monitor
 # ============================================================================
 
 # Primary: Microsoft Word COM
-USE_WORD_COM = True  # Set to False to skip Word COM and use fallback only
+USE_WORD_COM = True  # Prefer Word COM now that save path is stabilized
 WORD_VISIBLE = False  # Run Word invisibly
 WORD_TIMEOUT_SECONDS = 300
 

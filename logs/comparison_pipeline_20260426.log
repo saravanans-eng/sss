@@ -84,3 +84,253 @@ Starting file watcher...
 2026-04-26 22:09:21,982 - DocumentComparison - INFO - Starting file watcher on: D:\Sharan_74254\2026\04_Apr\26\Compare\NEW
 2026-04-26 22:09:21,984 - DocumentComparison - ERROR - Failed to start watcher: 'handle' must be a _ThreadHandle
 2026-04-26 22:09:21,984 - DocumentComparison - ERROR - Could not start file watcher
+2026-04-26 23:46:43,256 - DocumentComparison - INFO - Word COM is available
+2026-04-26 23:46:47,049 - DocumentComparison - INFO - ================================================================================
+2026-04-26 23:46:47,050 - DocumentComparison - INFO - Starting Document Comparison Pipeline
+2026-04-26 23:46:47,050 - DocumentComparison - INFO - ================================================================================
+2026-04-26 23:46:47,051 - DocumentComparison - INFO - Processing folder: D:\sss\NEW
+2026-04-26 23:46:47,052 - DocumentComparison - INFO - Found 2 DOCX file(s)
+2026-04-26 23:46:47,053 - DocumentComparison - INFO - 
+[1/2] Processing file...
+2026-04-26 23:46:47,053 - DocumentComparison - INFO - Processing: JCHF_10310700_tud_ACE_For_S100_Conversion.docx
+2026-04-26 23:46:48,055 - DocumentComparison - INFO - Parsed: JID=JCHF, AID=10310700
+2026-04-26 23:46:48,057 - DocumentComparison - WARNING - Original file not found (UNC not configured and not in OLD folder)
+2026-04-26 23:46:48,057 - DocumentComparison - WARNING - ✗ Failed: Original file not found (UNC not configured and not in OLD folder)
+2026-04-26 23:46:48,057 - DocumentComparison - INFO - 
+[2/2] Processing file...
+2026-04-26 23:46:48,058 - DocumentComparison - INFO - Processing: JCHF_10310800_tud_ACE_For_S100_Conversion.docx
+2026-04-26 23:46:49,059 - DocumentComparison - INFO - Parsed: JID=JCHF, AID=10310800
+2026-04-26 23:46:49,062 - DocumentComparison - WARNING - Original file not found (UNC not configured and not in OLD folder)
+2026-04-26 23:46:49,062 - DocumentComparison - WARNING - ✗ Failed: Original file not found (UNC not configured and not in OLD folder)
+2026-04-26 23:46:49,062 - DocumentComparison - INFO - Generating dashboard...
+2026-04-26 23:46:49,064 - DocumentComparison - INFO - Dashboard saved: D:\sss\reports\index.html
+2026-04-26 23:46:49,064 - DocumentComparison - INFO - 
+================================================================================
+2026-04-26 23:46:49,064 - DocumentComparison - INFO - EXECUTION SUMMARY
+2026-04-26 23:46:49,064 - DocumentComparison - INFO - ================================================================================
+2026-04-26 23:46:49,065 - DocumentComparison - INFO - Successfully compared: 0
+2026-04-26 23:46:49,065 - DocumentComparison - INFO - Failed/Missing: 2
+2026-04-26 23:46:49,065 - DocumentComparison - INFO - Total: 0
+2026-04-26 23:46:49,065 - DocumentComparison - INFO - ================================================================================
+2026-04-26 23:46:49,067 - DocumentComparison - INFO - 
+Opening dashboard...
+2026-04-26 23:46:49,545 - DocumentComparison - INFO - Dashboard opened in browser
+2026-04-26 23:46:49,547 - DocumentComparison - INFO - Cleaning up temporary files...
+2026-04-26 23:46:49,549 - DocumentComparison - INFO - Deleted 0 temporary file(s)
+2026-04-26 23:46:49,549 - DocumentComparison - INFO - Pipeline completed!
+2026-04-26 23:51:32,045 - DocumentComparison - INFO - Word COM is available
+2026-04-26 23:51:34,683 - DocumentComparison - INFO - ================================================================================
+2026-04-26 23:51:34,684 - DocumentComparison - INFO - Starting Document Comparison Pipeline
+2026-04-26 23:51:34,685 - DocumentComparison - INFO - ================================================================================
+2026-04-26 23:51:34,685 - DocumentComparison - INFO - Processing folder: D:\sss\NEW
+2026-04-26 23:51:34,686 - DocumentComparison - INFO - Found 2 DOCX file(s)
+2026-04-26 23:51:34,686 - DocumentComparison - INFO - 
+[1/2] Processing file...
+2026-04-26 23:51:34,686 - DocumentComparison - INFO - Processing: JCHF_10310700_tud_ACE_For_S100_Conversion.docx
+2026-04-26 23:51:35,688 - DocumentComparison - INFO - Parsed: JID=JCHF, AID=10310700
+2026-04-26 23:51:35,689 - DocumentComparison - INFO - Found original file in local OLD folder: JCHF_103107.docx
+2026-04-26 23:51:35,690 - DocumentComparison - INFO - Attempting Word COM comparison (primary engine)...
+2026-04-26 23:51:35,690 - DocumentComparison - INFO - Attempting Word COM comparison...
+2026-04-26 23:51:39,511 - DocumentComparison - ERROR - Word COM comparison failed: Compare() got an unexpected keyword argument 'DestinationDocument'
+2026-04-26 23:51:39,687 - DocumentComparison - WARNING - Word COM failed: Compare() got an unexpected keyword argument 'DestinationDocument'
+2026-04-26 23:51:39,688 - DocumentComparison - INFO - Falling back to Python difflib comparison...
+2026-04-26 23:51:39,689 - DocumentComparison - INFO - Starting fallback comparison (granularity: WORD)...
+2026-04-26 23:51:39,804 - DocumentComparison - INFO - Old paragraphs: 43, New paragraphs: 44
+2026-04-26 23:51:40,997 - DocumentComparison - INFO - Comparison document saved: comparison_20260426_235135.docx
+2026-04-26 23:51:40,997 - DocumentComparison - INFO - ✓ Fallback comparison successful
+2026-04-26 23:51:40,999 - DocumentComparison - INFO - HTML report saved: report_JCHF_10310700_20260426_235135.html
+2026-04-26 23:51:40,999 - DocumentComparison - INFO - ✓ Completed: Python Fallback (WORD) method
+2026-04-26 23:51:40,999 - DocumentComparison - INFO - 
+[2/2] Processing file...
+2026-04-26 23:51:40,999 - DocumentComparison - INFO - Processing: JCHF_10310800_tud_ACE_For_S100_Conversion.docx
+2026-04-26 23:51:42,001 - DocumentComparison - INFO - Parsed: JID=JCHF, AID=10310800
+2026-04-26 23:51:42,002 - DocumentComparison - INFO - Found original file in local OLD folder: JCHF_103108.docx
+2026-04-26 23:51:42,003 - DocumentComparison - INFO - Attempting Word COM comparison (primary engine)...
+2026-04-26 23:51:42,003 - DocumentComparison - INFO - Attempting Word COM comparison...
+2026-04-26 23:51:44,850 - DocumentComparison - ERROR - Word COM comparison failed: Compare() got an unexpected keyword argument 'DestinationDocument'
+2026-04-26 23:51:45,003 - DocumentComparison - WARNING - Word COM failed: Compare() got an unexpected keyword argument 'DestinationDocument'
+2026-04-26 23:51:45,003 - DocumentComparison - INFO - Falling back to Python difflib comparison...
+2026-04-26 23:51:45,003 - DocumentComparison - INFO - Starting fallback comparison (granularity: WORD)...
+2026-04-26 23:51:45,162 - DocumentComparison - INFO - Old paragraphs: 270, New paragraphs: 270
+2026-04-26 23:51:46,516 - DocumentComparison - INFO - Comparison document saved: comparison_20260426_235142.docx
+2026-04-26 23:51:46,516 - DocumentComparison - INFO - ✓ Fallback comparison successful
+2026-04-26 23:51:46,518 - DocumentComparison - INFO - HTML report saved: report_JCHF_10310800_20260426_235142.html
+2026-04-26 23:51:46,519 - DocumentComparison - INFO - ✓ Completed: Python Fallback (WORD) method
+2026-04-26 23:51:46,519 - DocumentComparison - INFO - Generating dashboard...
+2026-04-26 23:51:46,519 - DocumentComparison - INFO - Dashboard saved: D:\sss\reports\index.html
+2026-04-26 23:51:46,520 - DocumentComparison - INFO - 
+================================================================================
+2026-04-26 23:51:46,520 - DocumentComparison - INFO - EXECUTION SUMMARY
+2026-04-26 23:51:46,520 - DocumentComparison - INFO - ================================================================================
+2026-04-26 23:51:46,520 - DocumentComparison - INFO - Successfully compared: 2
+2026-04-26 23:51:46,520 - DocumentComparison - INFO - Failed/Missing: 0
+2026-04-26 23:51:46,520 - DocumentComparison - INFO - Total: 2
+2026-04-26 23:51:46,520 - DocumentComparison - INFO - Average Quality Score: 85.0%
+2026-04-26 23:51:46,520 - DocumentComparison - INFO - Comparison Methods Used:
+2026-04-26 23:51:46,521 - DocumentComparison - INFO -   - Python Fallback (WORD): 2
+2026-04-26 23:51:46,521 - DocumentComparison - INFO - ================================================================================
+2026-04-26 23:51:46,521 - DocumentComparison - INFO - 
+Opening dashboard...
+2026-04-26 23:51:46,893 - DocumentComparison - INFO - Dashboard opened in browser
+2026-04-26 23:51:46,893 - DocumentComparison - INFO - Cleaning up temporary files...
+2026-04-26 23:51:46,895 - DocumentComparison - INFO - Deleted 0 temporary file(s)
+2026-04-26 23:51:46,895 - DocumentComparison - INFO - Pipeline completed!
+2026-04-26 23:52:21,820 - DocumentComparison - INFO - Word COM is available
+2026-04-26 23:52:24,511 - DocumentComparison - INFO - ================================================================================
+2026-04-26 23:52:24,512 - DocumentComparison - INFO - Starting Document Comparison Pipeline
+2026-04-26 23:52:24,513 - DocumentComparison - INFO - ================================================================================
+2026-04-26 23:52:24,513 - DocumentComparison - INFO - Processing folder: D:\sss\NEW
+2026-04-26 23:52:24,514 - DocumentComparison - INFO - Found 2 DOCX file(s)
+2026-04-26 23:52:24,514 - DocumentComparison - INFO - 
+[1/2] Processing file...
+2026-04-26 23:52:24,515 - DocumentComparison - INFO - Processing: JCHF_10310700_tud_ACE_For_S100_Conversion.docx
+2026-04-26 23:52:25,516 - DocumentComparison - INFO - Parsed: JID=JCHF, AID=10310700
+2026-04-26 23:52:25,518 - DocumentComparison - INFO - Found original file in local OLD folder: JCHF_103107.docx
+2026-04-26 23:52:25,519 - DocumentComparison - INFO - Attempting Word COM comparison (primary engine)...
+2026-04-26 23:52:25,519 - DocumentComparison - INFO - Attempting Word COM comparison...
+2026-04-26 23:52:29,364 - DocumentComparison - ERROR - Word COM comparison failed: Compare() got an unexpected keyword argument 'Granularity'
+2026-04-26 23:52:29,527 - DocumentComparison - WARNING - Word COM failed: Compare() got an unexpected keyword argument 'Granularity'
+2026-04-26 23:52:29,528 - DocumentComparison - INFO - Falling back to Python difflib comparison...
+2026-04-26 23:52:29,528 - DocumentComparison - INFO - Starting fallback comparison (granularity: WORD)...
+2026-04-26 23:52:29,625 - DocumentComparison - INFO - Old paragraphs: 43, New paragraphs: 44
+2026-04-26 23:52:30,985 - DocumentComparison - INFO - Comparison document saved: comparison_20260426_235225.docx
+2026-04-26 23:52:30,985 - DocumentComparison - INFO - ✓ Fallback comparison successful
+2026-04-26 23:52:30,987 - DocumentComparison - INFO - HTML report saved: report_JCHF_10310700_20260426_235225.html
+2026-04-26 23:52:30,988 - DocumentComparison - INFO - ✓ Completed: Python Fallback (WORD) method
+2026-04-26 23:52:30,988 - DocumentComparison - INFO - 
+[2/2] Processing file...
+2026-04-26 23:52:30,989 - DocumentComparison - INFO - Processing: JCHF_10310800_tud_ACE_For_S100_Conversion.docx
+2026-04-26 23:52:31,990 - DocumentComparison - INFO - Parsed: JID=JCHF, AID=10310800
+2026-04-26 23:52:31,991 - DocumentComparison - INFO - Found original file in local OLD folder: JCHF_103108.docx
+2026-04-26 23:52:31,992 - DocumentComparison - INFO - Attempting Word COM comparison (primary engine)...
+2026-04-26 23:52:31,993 - DocumentComparison - INFO - Attempting Word COM comparison...
+2026-04-26 23:52:34,547 - DocumentComparison - ERROR - Word COM comparison failed: Compare() got an unexpected keyword argument 'Granularity'
+2026-04-26 23:52:34,694 - DocumentComparison - WARNING - Word COM failed: Compare() got an unexpected keyword argument 'Granularity'
+2026-04-26 23:52:34,696 - DocumentComparison - INFO - Falling back to Python difflib comparison...
+2026-04-26 23:52:34,696 - DocumentComparison - INFO - Starting fallback comparison (granularity: WORD)...
+2026-04-26 23:52:34,881 - DocumentComparison - INFO - Old paragraphs: 270, New paragraphs: 270
+2026-04-26 23:52:36,756 - DocumentComparison - INFO - Comparison document saved: comparison_20260426_235231.docx
+2026-04-26 23:52:36,757 - DocumentComparison - INFO - ✓ Fallback comparison successful
+2026-04-26 23:52:36,759 - DocumentComparison - INFO - HTML report saved: report_JCHF_10310800_20260426_235231.html
+2026-04-26 23:52:36,759 - DocumentComparison - INFO - ✓ Completed: Python Fallback (WORD) method
+2026-04-26 23:52:36,760 - DocumentComparison - INFO - Generating dashboard...
+2026-04-26 23:52:36,760 - DocumentComparison - INFO - Dashboard saved: D:\sss\reports\index.html
+2026-04-26 23:52:36,761 - DocumentComparison - INFO - 
+================================================================================
+2026-04-26 23:52:36,761 - DocumentComparison - INFO - EXECUTION SUMMARY
+2026-04-26 23:52:36,761 - DocumentComparison - INFO - ================================================================================
+2026-04-26 23:52:36,762 - DocumentComparison - INFO - Successfully compared: 2
+2026-04-26 23:52:36,762 - DocumentComparison - INFO - Failed/Missing: 0
+2026-04-26 23:52:36,762 - DocumentComparison - INFO - Total: 2
+2026-04-26 23:52:36,763 - DocumentComparison - INFO - Average Quality Score: 85.0%
+2026-04-26 23:52:36,763 - DocumentComparison - INFO - Comparison Methods Used:
+2026-04-26 23:52:36,763 - DocumentComparison - INFO -   - Python Fallback (WORD): 2
+2026-04-26 23:52:36,764 - DocumentComparison - INFO - ================================================================================
+2026-04-26 23:52:36,764 - DocumentComparison - INFO - 
+Opening dashboard...
+2026-04-26 23:52:37,256 - DocumentComparison - INFO - Dashboard opened in browser
+2026-04-26 23:52:37,256 - DocumentComparison - INFO - Cleaning up temporary files...
+2026-04-26 23:52:37,257 - DocumentComparison - INFO - Deleted 0 temporary file(s)
+2026-04-26 23:52:37,257 - DocumentComparison - INFO - Pipeline completed!
+2026-04-26 23:52:52,543 - DocumentComparison - INFO - Word COM is available
+2026-04-26 23:52:55,365 - DocumentComparison - INFO - ================================================================================
+2026-04-26 23:52:55,365 - DocumentComparison - INFO - Starting Document Comparison Pipeline
+2026-04-26 23:52:55,366 - DocumentComparison - INFO - ================================================================================
+2026-04-26 23:52:55,366 - DocumentComparison - INFO - Processing folder: D:\sss\NEW
+2026-04-26 23:52:55,368 - DocumentComparison - INFO - Found 2 DOCX file(s)
+2026-04-26 23:52:55,368 - DocumentComparison - INFO - 
+[1/2] Processing file...
+2026-04-26 23:52:55,368 - DocumentComparison - INFO - Processing: JCHF_10310700_tud_ACE_For_S100_Conversion.docx
+2026-04-26 23:52:56,371 - DocumentComparison - INFO - Parsed: JID=JCHF, AID=10310700
+2026-04-26 23:52:56,371 - DocumentComparison - INFO - Found original file in local OLD folder: JCHF_103107.docx
+2026-04-26 23:52:56,372 - DocumentComparison - INFO - Attempting Word COM comparison (primary engine)...
+2026-04-26 23:52:56,373 - DocumentComparison - INFO - Attempting Word COM comparison...
+2026-04-26 23:52:59,903 - DocumentComparison - INFO - Comparison completed successfully
+2026-04-26 23:53:01,951 - DocumentComparison - INFO - PDF saved: comparison_20260426_235256.pdf
+2026-04-26 23:53:02,206 - DocumentComparison - INFO - HTML saved: comparison_20260426_235256.html
+2026-04-26 23:53:02,611 - DocumentComparison - INFO - ✓ Word COM comparison successful
+2026-04-26 23:53:02,612 - DocumentComparison - INFO - HTML report saved: report_JCHF_10310700_20260426_235256.html
+2026-04-26 23:53:02,613 - DocumentComparison - INFO - ✓ Completed: Word COM method
+2026-04-26 23:53:02,613 - DocumentComparison - INFO - 
+[2/2] Processing file...
+2026-04-26 23:53:02,613 - DocumentComparison - INFO - Processing: JCHF_10310800_tud_ACE_For_S100_Conversion.docx
+2026-04-26 23:53:03,615 - DocumentComparison - INFO - Parsed: JID=JCHF, AID=10310800
+2026-04-26 23:53:03,616 - DocumentComparison - INFO - Found original file in local OLD folder: JCHF_103108.docx
+2026-04-26 23:53:03,617 - DocumentComparison - INFO - Attempting Word COM comparison (primary engine)...
+2026-04-26 23:53:03,617 - DocumentComparison - INFO - Attempting Word COM comparison...
+2026-04-26 23:53:07,415 - DocumentComparison - INFO - Comparison completed successfully
+2026-04-26 23:53:11,149 - DocumentComparison - INFO - PDF saved: comparison_20260426_235303.pdf
+2026-04-26 23:53:11,533 - DocumentComparison - INFO - HTML saved: comparison_20260426_235303.html
+2026-04-26 23:53:14,279 - DocumentComparison - INFO - ✓ Word COM comparison successful
+2026-04-26 23:53:14,283 - DocumentComparison - INFO - HTML report saved: report_JCHF_10310800_20260426_235303.html
+2026-04-26 23:53:14,284 - DocumentComparison - INFO - ✓ Completed: Word COM method
+2026-04-26 23:53:14,284 - DocumentComparison - INFO - Generating dashboard...
+2026-04-26 23:53:14,286 - DocumentComparison - INFO - Dashboard saved: D:\sss\reports\index.html
+2026-04-26 23:53:14,286 - DocumentComparison - INFO - 
+================================================================================
+2026-04-26 23:53:14,286 - DocumentComparison - INFO - EXECUTION SUMMARY
+2026-04-26 23:53:14,287 - DocumentComparison - INFO - ================================================================================
+2026-04-26 23:53:14,287 - DocumentComparison - INFO - Successfully compared: 2
+2026-04-26 23:53:14,288 - DocumentComparison - INFO - Failed/Missing: 0
+2026-04-26 23:53:14,288 - DocumentComparison - INFO - Total: 2
+2026-04-26 23:53:14,289 - DocumentComparison - INFO - Average Quality Score: 85.0%
+2026-04-26 23:53:14,289 - DocumentComparison - INFO - Comparison Methods Used:
+2026-04-26 23:53:14,289 - DocumentComparison - INFO -   - Word COM: 2
+2026-04-26 23:53:14,289 - DocumentComparison - INFO - ================================================================================
+2026-04-26 23:53:14,290 - DocumentComparison - INFO - 
+Opening dashboard...
+2026-04-26 23:53:14,796 - DocumentComparison - INFO - Dashboard opened in browser
+2026-04-26 23:53:14,798 - DocumentComparison - INFO - Cleaning up temporary files...
+2026-04-26 23:53:14,799 - DocumentComparison - INFO - Deleted 0 temporary file(s)
+2026-04-26 23:53:14,799 - DocumentComparison - INFO - Pipeline completed!
+2026-04-26 23:54:44,419 - DocumentComparison - INFO - Word COM is available
+2026-04-26 23:54:47,269 - DocumentComparison - INFO - ================================================================================
+2026-04-26 23:54:47,269 - DocumentComparison - INFO - Starting Document Comparison Pipeline
+2026-04-26 23:54:47,270 - DocumentComparison - INFO - ================================================================================
+2026-04-26 23:54:47,270 - DocumentComparison - INFO - Processing folder: D:\sss\NEW
+2026-04-26 23:54:47,272 - DocumentComparison - INFO - Found 2 DOCX file(s)
+2026-04-26 23:54:47,272 - DocumentComparison - INFO - 
+[1/2] Processing file...
+2026-04-26 23:54:47,272 - DocumentComparison - INFO - Processing: JCHF_10310700_tud_ACE_For_S100_Conversion.docx
+2026-04-26 23:54:48,274 - DocumentComparison - INFO - Parsed: JID=JCHF, AID=10310700
+2026-04-26 23:54:48,276 - DocumentComparison - INFO - Found original file in local OLD folder: JCHF_103107.docx
+2026-04-26 23:54:48,277 - DocumentComparison - INFO - Attempting Word COM comparison (primary engine)...
+2026-04-26 23:54:48,277 - DocumentComparison - INFO - Attempting Word COM comparison...
+2026-04-26 23:54:51,676 - DocumentComparison - INFO - Comparison completed successfully
+2026-04-26 23:54:53,361 - DocumentComparison - INFO - PDF saved: comparison_20260426_235448.pdf
+2026-04-26 23:54:53,568 - DocumentComparison - INFO - HTML saved: comparison_20260426_235448.html
+2026-04-26 23:54:56,586 - DocumentComparison - INFO - ✓ Word COM comparison successful
+2026-04-26 23:54:56,590 - DocumentComparison - INFO - HTML report saved: report_JCHF_10310700_20260426_235448.html
+2026-04-26 23:54:56,591 - DocumentComparison - INFO - ✓ Completed: Word COM method
+2026-04-26 23:54:56,591 - DocumentComparison - INFO - 
+[2/2] Processing file...
+2026-04-26 23:54:56,592 - DocumentComparison - INFO - Processing: JCHF_10310800_tud_ACE_For_S100_Conversion.docx
+2026-04-26 23:54:57,594 - DocumentComparison - INFO - Parsed: JID=JCHF, AID=10310800
+2026-04-26 23:54:57,596 - DocumentComparison - INFO - Found original file in local OLD folder: JCHF_103108.docx
+2026-04-26 23:54:57,597 - DocumentComparison - INFO - Attempting Word COM comparison (primary engine)...
+2026-04-26 23:54:57,597 - DocumentComparison - INFO - Attempting Word COM comparison...
+2026-04-26 23:55:01,257 - DocumentComparison - INFO - Comparison completed successfully
+2026-04-26 23:55:04,519 - DocumentComparison - INFO - PDF saved: comparison_20260426_235457.pdf
+2026-04-26 23:55:04,878 - DocumentComparison - INFO - HTML saved: comparison_20260426_235457.html
+2026-04-26 23:55:05,250 - DocumentComparison - INFO - ✓ Word COM comparison successful
+2026-04-26 23:55:05,253 - DocumentComparison - INFO - HTML report saved: report_JCHF_10310800_20260426_235457.html
+2026-04-26 23:55:05,253 - DocumentComparison - INFO - ✓ Completed: Word COM method
+2026-04-26 23:55:05,253 - DocumentComparison - INFO - Generating dashboard...
+2026-04-26 23:55:05,254 - DocumentComparison - INFO - Dashboard saved: D:\sss\reports\index.html
+2026-04-26 23:55:05,254 - DocumentComparison - INFO - 
+================================================================================
+2026-04-26 23:55:05,254 - DocumentComparison - INFO - EXECUTION SUMMARY
+2026-04-26 23:55:05,254 - DocumentComparison - INFO - ================================================================================
+2026-04-26 23:55:05,254 - DocumentComparison - INFO - Successfully compared: 2
+2026-04-26 23:55:05,255 - DocumentComparison - INFO - Failed/Missing: 0
+2026-04-26 23:55:05,255 - DocumentComparison - INFO - Total: 2
+2026-04-26 23:55:05,255 - DocumentComparison - INFO - Average Quality Score: 85.0%
+2026-04-26 23:55:05,255 - DocumentComparison - INFO - Comparison Methods Used:
+2026-04-26 23:55:05,255 - DocumentComparison - INFO -   - Word COM: 2
+2026-04-26 23:55:05,257 - DocumentComparison - INFO - ================================================================================
+2026-04-26 23:55:05,257 - DocumentComparison - INFO - 
+Opening dashboard...
+2026-04-26 23:55:05,759 - DocumentComparison - INFO - Dashboard opened in browser
+2026-04-26 23:55:05,759 - DocumentComparison - INFO - Cleaning up temporary files...
+2026-04-26 23:55:05,761 - DocumentComparison - INFO - Deleted 0 temporary file(s)
+2026-04-26 23:55:05,761 - DocumentComparison - INFO - Pipeline completed!

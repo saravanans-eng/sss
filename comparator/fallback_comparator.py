@@ -3,11 +3,15 @@ Fallback comparator - Python-based diff using difflib with multiple granularity 
 Preserves existing logic and enhances with sentence/word-level diff
 """
 import difflib
+import re
 from pathlib import Path
 from typing import Tuple, List, Dict, Optional
+from datetime import datetime
 from docx import Document
 from docx.shared import Inches, Pt, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
 import config
 from cleaner.document_cleaner import DocumentCleaner
 from utils.logger import get_logger
@@ -31,6 +35,57 @@ class FallbackComparator:
             self.granularity = 'PARAGRAPH'
         
         self.cleaner = DocumentCleaner()
+        # Compile coversheet patterns for filtering
+        self.coversheet_patterns = [re.compile(pattern, re.IGNORECASE) for pattern in config.COVERSHEET_PATTERNS]
+    
+    def _is_coversheet_content(self, text: str) -> bool:
+        """
+        Check if text is coversheet/metadata content.
+        
+        Args:
+            text: Text to check
+        
+        Returns:
+            True if coversheet content, False otherwise
+        """
+        if not text or not text.strip():
+            return False
+        
+        # Check against patterns
+        for pattern in self.coversheet_patterns:
+            if pattern.search(text):
+                return True
+        
+        # Check for metadata-like content (key-value pairs)
+        if ':' in text:
+            parts = text.split(':', 1)
+            first_part = parts[0].strip()
+            
+            # Check if looks like metadata key
+            if len(first_part) < 40 and len(first_part) > 2:
+                if first_part.isupper() or first_part.replace('-', '').isupper():
+                    return True
+                
+                if any(kw in first_part.lower() for kw in ['date', 'author', 'email', 'address', 'organization']):
+                    return True
+        
+        return False
+    
+    def _filter_coversheet_paragraphs(self, paragraphs: List[str]) -> List[str]:
+        """
+        Filter out coversheet/metadata paragraphs.
+        
+        Args:
+            paragraphs: List of paragraph strings
+        
+        Returns:
+            Filtered list with coversheet paragraphs removed
+        """
+        filtered = [p for p in paragraphs if not self._is_coversheet_content(p)]
+        removed_count = len(paragraphs) - len(filtered)
+        if removed_count > 0:
+            logger.info(f"Filtered out {removed_count} coversheet paragraphs")
+        return filtered
     
     def compare(
         self,
@@ -78,8 +133,10 @@ class FallbackComparator:
             
             # Create comparison document
             output_path.parent.mkdir(parents=True, exist_ok=True)
-            doc_compare = self._create_comparison_document(
-                old_units, new_units, old_paragraphs[0] if old_paragraphs else "Comparison"
+            doc_compare, changes_count = self._create_comparison_document(
+                old_units,
+                new_units,
+                title=new_path.name
             )
             
             # Save comparison document
@@ -92,13 +149,57 @@ class FallbackComparator:
                 'comparison_html': None,
                 'method': f'Python Fallback ({self.granularity})',
                 'tracked_changes': False,
-                'granularity': self.granularity
+                'granularity': self.granularity,
+                'deletions': changes_count['deletions'],
+                'insertions': changes_count['insertions'],
+                'unchanged': changes_count['unchanged']
             }
             
             return True, metadata, None
         
         except Exception as e:
             logger.error(f"Fallback comparison failed: {e}")
+            import traceback
+            logger.debug(traceback.format_exc())
+            return False, {}, str(e)
+
+    def generate_readable_copy(
+        self,
+        old_path: Path,
+        new_path: Path,
+        output_path: Path
+    ) -> Tuple[bool, Dict[str, any], Optional[str]]:
+        """Generate a readable DOCX diff with green inserts and red strikeout deletes."""
+        try:
+            old_doc = Document(old_path)
+            new_doc = Document(new_path)
+
+            old_paragraphs = self.cleaner.extract_paragraphs(old_doc)
+            new_paragraphs = self.cleaner.extract_paragraphs(new_doc)
+
+            # Filter out coversheet/metadata paragraphs to avoid them appearing as insertions
+            old_paragraphs = self._filter_coversheet_paragraphs(old_paragraphs)
+            new_paragraphs = self._filter_coversheet_paragraphs(new_paragraphs)
+
+            output_path.parent.mkdir(parents=True, exist_ok=True)
+            readable_doc, changes_count = self._create_comparison_document(
+                old_paragraphs,
+                new_paragraphs,
+                title=new_path.name,
+            )
+            readable_doc.save(output_path)
+
+            metadata = {
+                'comparison_docx': output_path.name,
+                'method': f'Readable Diff ({self.granularity})',
+                'deletions': changes_count['deletions'],
+                'insertions': changes_count['insertions'],
+                'unchanged': changes_count['unchanged']
+            }
+
+            return True, metadata, None
+        except Exception as e:
+            logger.error(f"Readable copy generation failed: {e}")
             import traceback
             logger.debug(traceback.format_exc())
             return False, {}, str(e)
@@ -147,13 +248,20 @@ class FallbackComparator:
         
         logger.debug(f"Split into {len(words)} words")
         return words
+
+    def _apply_green_highlight(self, run, fill: str = "C6EFCE"):
+        """Apply a visible green background to a run using Word XML shading."""
+        run_properties = run._r.get_or_add_rPr()
+        shading = OxmlElement('w:shd')
+        shading.set(qn('w:fill'), fill)
+        run_properties.append(shading)
     
     def _create_comparison_document(
         self,
         old_units: List[str],
         new_units: List[str],
         title: str = "Document Comparison"
-    ) -> Document:
+    ) -> Tuple[Document, Dict[str, int]]:
         """
         Create DOCX comparison document.
         
@@ -163,34 +271,21 @@ class FallbackComparator:
             title: Document title
         
         Returns:
-            DOCX Document object
+            Tuple of DOCX Document object and change counts
         """
         doc = Document()
         
         # Add title
-        title_para = doc.add_heading('Document Comparison Report', 0)
+        title_para = doc.add_heading(f'Document Comparison: {title}', 0)
         title_para.alignment = WD_ALIGN_PARAGRAPH.CENTER
         
         # Add metadata
-        timestamp = doc.add_paragraph(f'Generated: {Path(__file__).parent.parent.name}')
+        timestamp = doc.add_paragraph(f'Comparison Date: {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}')
         timestamp.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        
-        # Add granularity info
+
+        # Add comparison style note and granularity for clarity
         doc.add_paragraph(f'Comparison Granularity: {self.granularity}')
-        
-        # Add legend
-        legend = doc.add_paragraph()
-        legend.add_run('Legend: ').bold = True
-        legend.add_run('   ')
-        red_run = legend.add_run('Deletions (red strikethrough)')
-        red_run.font.color.rgb = RGBColor(255, 0, 0)
-        red_run.font.strike = True
-        legend.add_run('   |   ')
-        blue_run = legend.add_run('Insertions (blue bold)')
-        blue_run.font.color.rgb = RGBColor(0, 0, 255)
-        blue_run.font.bold = True
-        
-        doc.add_paragraph('─' * 80)
+        doc.add_paragraph('')
         
         # Compare using difflib
         differ = difflib.SequenceMatcher(None, old_units, new_units)
@@ -218,17 +313,16 @@ class FallbackComparator:
                     if old_units[idx]:
                         p = doc.add_paragraph()
                         p.paragraph_format.left_indent = Inches(0.3)
-                        marker_run = p.add_run(f"[{line_num}] ✗ ")
+                        marker_run = p.add_run('[- ')
                         marker_run.font.color.rgb = RGBColor(255, 0, 0)
                         marker_run.font.bold = True
                         content_run = p.add_run(old_units[idx])
                         content_run.font.color.rgb = RGBColor(255, 0, 0)
                         content_run.font.strike = True
                         content_run.font.size = Pt(11)
-                        note_run = p.add_run(" [DELETED]")
-                        note_run.font.color.rgb = RGBColor(255, 0, 0)
-                        note_run.font.size = Pt(9)
-                        note_run.font.italic = True
+                        suffix_run = p.add_run(' -]')
+                        suffix_run.font.color.rgb = RGBColor(255, 0, 0)
+                        suffix_run.font.bold = True
                         line_num += 1
             
             elif tag == 'insert':
@@ -237,17 +331,17 @@ class FallbackComparator:
                     if new_units[idx]:
                         p = doc.add_paragraph()
                         p.paragraph_format.left_indent = Inches(0.3)
-                        marker_run = p.add_run(f"[{line_num}] ✓ ")
-                        marker_run.font.color.rgb = RGBColor(0, 0, 255)
+                        marker_run = p.add_run('[+ ')
+                        marker_run.font.color.rgb = RGBColor(0, 128, 0)
                         marker_run.font.bold = True
                         content_run = p.add_run(new_units[idx])
-                        content_run.font.color.rgb = RGBColor(0, 0, 255)
+                        content_run.font.color.rgb = RGBColor(0, 128, 0)
                         content_run.font.bold = True
                         content_run.font.size = Pt(11)
-                        note_run = p.add_run(" [INSERTED]")
-                        note_run.font.color.rgb = RGBColor(0, 0, 255)
-                        note_run.font.size = Pt(9)
-                        note_run.font.italic = True
+                        self._apply_green_highlight(content_run)
+                        suffix_run = p.add_run(' +]')
+                        suffix_run.font.color.rgb = RGBColor(0, 128, 0)
+                        suffix_run.font.bold = True
                         line_num += 1
             
             elif tag == 'replace':
@@ -258,34 +352,33 @@ class FallbackComparator:
                     if old_units[idx]:
                         p = doc.add_paragraph()
                         p.paragraph_format.left_indent = Inches(0.3)
-                        marker_run = p.add_run(f"[{line_num}] ✗ ")
+                        marker_run = p.add_run('[- ')
                         marker_run.font.color.rgb = RGBColor(255, 0, 0)
                         marker_run.font.bold = True
                         content_run = p.add_run(old_units[idx])
                         content_run.font.color.rgb = RGBColor(255, 0, 0)
                         content_run.font.strike = True
                         content_run.font.size = Pt(11)
-                        note_run = p.add_run(" [REPLACED - DELETED]")
-                        note_run.font.color.rgb = RGBColor(255, 0, 0)
-                        note_run.font.size = Pt(9)
-                        note_run.font.italic = True
+                        suffix_run = p.add_run(' -]')
+                        suffix_run.font.color.rgb = RGBColor(255, 0, 0)
+                        suffix_run.font.bold = True
                         line_num += 1
                 
                 for idx in range(j1, j2):
                     if new_units[idx]:
                         p = doc.add_paragraph()
                         p.paragraph_format.left_indent = Inches(0.3)
-                        marker_run = p.add_run(f"[{line_num}] ✓ ")
-                        marker_run.font.color.rgb = RGBColor(0, 0, 255)
+                        marker_run = p.add_run('[+ ')
+                        marker_run.font.color.rgb = RGBColor(0, 128, 0)
                         marker_run.font.bold = True
                         content_run = p.add_run(new_units[idx])
-                        content_run.font.color.rgb = RGBColor(0, 0, 255)
+                        content_run.font.color.rgb = RGBColor(0, 128, 0)
                         content_run.font.bold = True
                         content_run.font.size = Pt(11)
-                        note_run = p.add_run(" [REPLACED - INSERTED]")
-                        note_run.font.color.rgb = RGBColor(0, 0, 255)
-                        note_run.font.size = Pt(9)
-                        note_run.font.italic = True
+                        self._apply_green_highlight(content_run)
+                        suffix_run = p.add_run(' +]')
+                        suffix_run.font.color.rgb = RGBColor(0, 128, 0)
+                        suffix_run.font.bold = True
                         line_num += 1
         
         # Add summary
@@ -309,4 +402,4 @@ class FallbackComparator:
         stats_table.cell(4, 0).text = 'Total Changes'
         stats_table.cell(4, 1).text = str(changes_count['deletions'] + changes_count['insertions'])
         
-        return doc
+        return doc, changes_count

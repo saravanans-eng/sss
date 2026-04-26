@@ -22,7 +22,8 @@ class HtmlReportGenerator:
         comparison_stats: Dict[str, Any],
         quality_score: float,
         comparison_file: str,
-        metadata: Dict[str, Any]
+        metadata: Dict[str, Any],
+        dashboard_link: str = "../../index.html"
     ) -> str:
         """
         Generate HTML report for a comparison.
@@ -33,6 +34,7 @@ class HtmlReportGenerator:
             quality_score: Quality score (0-100)
             comparison_file: Path to comparison DOCX file
             metadata: Metadata about the comparison (method, etc)
+            dashboard_link: Relative link back to main dashboard
         
         Returns:
             HTML content as string
@@ -48,6 +50,12 @@ class HtmlReportGenerator:
         
         method = metadata.get('method', 'Unknown')
         tracked_changes = metadata.get('tracked_changes', False)
+        view_hint = ""
+        if tracked_changes:
+            view_hint = (
+                "If insert/delete marks are not visible in DOCX, open in Microsoft Word and set "
+                "Review -> Tracking -> Display for Review = All Markup."
+            )
         
         html_content = f"""<!DOCTYPE html>
 <html>
@@ -224,6 +232,8 @@ class HtmlReportGenerator:
             • Deletion Rate: {(deleted / total_changes * 100) if total_changes > 0 else 0:.1f}% of changes<br>
             • Insertion Rate: {(inserted / total_changes * 100) if total_changes > 0 else 0:.1f}% of changes
         </div>
+
+        {f'<div class="info-box"><strong>👁️ Tracked Changes View:</strong><br>• {view_hint}</div>' if view_hint else ''}
         
         <div class="file-info">
             <strong>📁 Comparison Files:</strong><br>
@@ -235,7 +245,7 @@ class HtmlReportGenerator:
         
         <div style="text-align: center; margin-top: 30px;">
             <a href="{comparison_file}" class="button" download>📥 Download Comparison DOCX</a>
-            <a href="main_report.html" class="button button-back">📊 Back to Dashboard</a>
+            <a href="{dashboard_link}" class="button button-back">📊 Back to Dashboard</a>
             <button onclick="window.print()" class="button button-back">🖨️ Print Report</button>
         </div>
     </div>
