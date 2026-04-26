@@ -1,0 +1,86 @@
+2026-04-26 21:47:25,206 - DocumentComparison - INFO - Word COM is available
+2026-04-26 21:47:27,486 - DocumentComparison - INFO - ================================================================================
+2026-04-26 21:47:27,486 - DocumentComparison - INFO - Starting Document Comparison Pipeline
+2026-04-26 21:47:27,486 - DocumentComparison - INFO - ================================================================================
+2026-04-26 21:47:27,487 - DocumentComparison - INFO - Processing folder: D:\Sharan_74254\2026\04_Apr\26\Compare\NEW
+2026-04-26 21:47:27,488 - DocumentComparison - INFO - Found 2 DOCX file(s)
+2026-04-26 21:47:27,488 - DocumentComparison - INFO - 
+[1/2] Processing file...
+2026-04-26 21:47:27,490 - DocumentComparison - INFO - Processing: JCHF_103107_tud.docx
+2026-04-26 21:47:28,491 - DocumentComparison - WARNING - Parse error: Filename does not match expected pattern: JCHF_103107_tud.docx
+2026-04-26 21:47:28,491 - DocumentComparison - WARNING - Invalid filename format: Filename does not match expected pattern: JCHF_103107_tud.docx
+2026-04-26 21:47:28,492 - DocumentComparison - WARNING - ✗ Failed: Filename does not match expected pattern: JCHF_103107_tud.docx
+2026-04-26 21:47:28,492 - DocumentComparison - INFO - 
+[2/2] Processing file...
+2026-04-26 21:47:28,492 - DocumentComparison - INFO - Processing: JCHF_103108_tud.docx
+2026-04-26 21:47:29,493 - DocumentComparison - WARNING - Parse error: Filename does not match expected pattern: JCHF_103108_tud.docx
+2026-04-26 21:47:29,493 - DocumentComparison - WARNING - Invalid filename format: Filename does not match expected pattern: JCHF_103108_tud.docx
+2026-04-26 21:47:29,494 - DocumentComparison - WARNING - ✗ Failed: Filename does not match expected pattern: JCHF_103108_tud.docx
+2026-04-26 21:47:29,494 - DocumentComparison - INFO - Generating dashboard...
+2026-04-26 21:47:29,497 - DocumentComparison - INFO - Dashboard saved: D:\Sharan_74254\2026\04_Apr\26\Compare\reports\index.html
+2026-04-26 21:47:29,497 - DocumentComparison - INFO - 
+================================================================================
+2026-04-26 21:47:29,498 - DocumentComparison - INFO - EXECUTION SUMMARY
+2026-04-26 21:47:29,498 - DocumentComparison - INFO - ================================================================================
+2026-04-26 21:47:29,499 - DocumentComparison - INFO - Successfully compared: 0
+2026-04-26 21:47:29,499 - DocumentComparison - INFO - Failed/Missing: 2
+2026-04-26 21:47:29,500 - DocumentComparison - INFO - Total: 0
+2026-04-26 21:47:29,500 - DocumentComparison - INFO - ================================================================================
+2026-04-26 21:47:29,500 - DocumentComparison - INFO - 
+Opening dashboard...
+2026-04-26 21:47:29,792 - DocumentComparison - INFO - Dashboard opened in browser
+2026-04-26 21:47:29,794 - DocumentComparison - INFO - Cleaning up temporary files...
+2026-04-26 21:47:29,796 - DocumentComparison - INFO - Deleted 0 temporary file(s)
+2026-04-26 21:47:29,800 - DocumentComparison - INFO - Pipeline completed!
+2026-04-26 21:52:29,816 - DocumentComparison - INFO - Word COM is available
+2026-04-26 21:52:30,017 - DocumentComparison - INFO - ================================================================================
+2026-04-26 21:52:30,018 - DocumentComparison - INFO - Starting Document Comparison Pipeline
+2026-04-26 21:52:30,018 - DocumentComparison - INFO - ================================================================================
+2026-04-26 21:52:30,019 - DocumentComparison - INFO - Processing folder: D:\Sharan_74254\2026\04_Apr\26\Compare\NEW
+2026-04-26 21:52:30,020 - DocumentComparison - INFO - Found 2 DOCX file(s)
+2026-04-26 21:52:30,020 - DocumentComparison - INFO - 
+[1/2] Processing file...
+2026-04-26 21:52:30,020 - DocumentComparison - INFO - Processing: JCHF_103107_20260426_153429.docx
+2026-04-26 21:52:31,021 - DocumentComparison - WARNING - Parse error: Filename does not match expected pattern: JCHF_103107_20260426_153429.docx
+2026-04-26 21:52:31,021 - DocumentComparison - WARNING - Invalid filename format: Filename does not match expected pattern: JCHF_103107_20260426_153429.docx
+2026-04-26 21:52:31,022 - DocumentComparison - WARNING - ✗ Failed: Filename does not match expected pattern: JCHF_103107_20260426_153429.docx
+2026-04-26 21:52:31,022 - DocumentComparison - INFO - 
+[2/2] Processing file...
+2026-04-26 21:52:31,022 - DocumentComparison - INFO - Processing: JCHF_103108_20260426_153429.docx
+2026-04-26 21:52:32,023 - DocumentComparison - WARNING - Parse error: Filename does not match expected pattern: JCHF_103108_20260426_153429.docx
+2026-04-26 21:52:32,024 - DocumentComparison - WARNING - Invalid filename format: Filename does not match expected pattern: JCHF_103108_20260426_153429.docx
+2026-04-26 21:52:32,024 - DocumentComparison - WARNING - ✗ Failed: Filename does not match expected pattern: JCHF_103108_20260426_153429.docx
+2026-04-26 21:52:32,025 - DocumentComparison - INFO - Generating dashboard...
+2026-04-26 21:52:32,027 - DocumentComparison - INFO - Dashboard saved: D:\Sharan_74254\2026\04_Apr\26\Compare\reports\index.html
+2026-04-26 21:52:32,027 - DocumentComparison - INFO - 
+================================================================================
+2026-04-26 21:52:32,028 - DocumentComparison - INFO - EXECUTION SUMMARY
+2026-04-26 21:52:32,029 - DocumentComparison - INFO - ================================================================================
+2026-04-26 21:52:32,029 - DocumentComparison - INFO - Successfully compared: 0
+2026-04-26 21:52:32,030 - DocumentComparison - INFO - Failed/Missing: 2
+2026-04-26 21:52:32,030 - DocumentComparison - INFO - Total: 0
+2026-04-26 21:52:32,031 - DocumentComparison - INFO - ================================================================================
+2026-04-26 21:52:32,031 - DocumentComparison - INFO - 
+Opening dashboard...
+2026-04-26 21:52:32,342 - DocumentComparison - INFO - Dashboard opened in browser
+2026-04-26 21:52:32,345 - DocumentComparison - INFO - Cleaning up temporary files...
+2026-04-26 21:52:32,347 - DocumentComparison - INFO - Deleted 0 temporary file(s)
+2026-04-26 21:52:32,347 - DocumentComparison - INFO - Pipeline completed!
+2026-04-26 22:09:21,619 - DocumentComparison - INFO - ================================================================================
+2026-04-26 22:09:21,619 - DocumentComparison - INFO - 📁 Document Comparison File Watcher
+2026-04-26 22:09:21,619 - DocumentComparison - INFO - ================================================================================
+2026-04-26 22:09:21,620 - DocumentComparison - INFO - Version: 2.0.0
+2026-04-26 22:09:21,620 - DocumentComparison - INFO - Watch Folder: D:\Sharan_74254\2026\04_Apr\26\Compare\NEW
+2026-04-26 22:09:21,620 - DocumentComparison - INFO - File Delay: 2s
+2026-04-26 22:09:21,620 - DocumentComparison - INFO - Patterns: *.docx
+2026-04-26 22:09:21,620 - DocumentComparison - INFO - 
+2026-04-26 22:09:21,622 - DocumentComparison - INFO - Initializing comparison pipeline...
+2026-04-26 22:09:21,710 - DocumentComparison - INFO - Word COM is available
+2026-04-26 22:09:21,857 - DocumentComparison - INFO - Word COM is available
+2026-04-26 22:09:21,981 - DocumentComparison - INFO - ✓ Word COM available (primary engine)
+2026-04-26 22:09:21,982 - DocumentComparison - INFO - ✓ Python fallback available (WORD-level diff)
+2026-04-26 22:09:21,982 - DocumentComparison - INFO - 
+Starting file watcher...
+2026-04-26 22:09:21,982 - DocumentComparison - INFO - Starting file watcher on: D:\Sharan_74254\2026\04_Apr\26\Compare\NEW
+2026-04-26 22:09:21,984 - DocumentComparison - ERROR - Failed to start watcher: 'handle' must be a _ThreadHandle
+2026-04-26 22:09:21,984 - DocumentComparison - ERROR - Could not start file watcher

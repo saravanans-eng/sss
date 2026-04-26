@@ -1,0 +1,1434 @@
+You’ve built something solid already—but let me be blunt in a useful way: your current implementation is **a strong fallback system**, not the “best approach” you originally outlined.
+
+You *planned* a Word COM–based tracked-change system (which is enterprise-grade), but what you *implemented* is a **clean → diff → custom report pipeline**. That’s still valuable, just different in capability.
+
+Let’s break this down clearly.
+
+---
+
+# ✅ What you’ve achieved (this is genuinely good)
+
+### 1. Full comparison pipeline (end-to-end)
+
+You already have:
+
+* File pairing logic (OLD vs NEW)
+* Cleaning engine (very detailed 👏)
+* Paragraph-level diff using `difflib`
+* DOCX comparison output
+* HTML report per file
+* Central dashboard
+
+That’s basically a **mini document QA system**.
+
+---
+
+### 2. Strong preprocessing layer (your biggest strength)
+
+Your cleaning is not trivial. You handled:
+
+* Coversheet detection (regex-heavy)
+* Metadata filtering
+* Hyperlink stripping
+* Style normalization
+* XML/tag cleanup
+
+👉 This is *exactly* what many production pipelines struggle with.
+
+---
+
+### 3. Human-readable reporting
+
+You didn’t just diff—you:
+
+* Added visual semantics (✓ insert, ✗ delete)
+* Built summary stats
+* Created quality scoring
+* Generated dashboard UI
+
+That moves this from “script” → **tool**.
+
+---
+
+# ⚠️ What’s missing (gap vs your original architecture)
+
+Here’s the reality gap:
+
+### ❌ 1. No MS Word tracked comparison
+
+You planned:
+
+> Word COM → CompareDocuments()
+
+But current system:
+
+* Uses `difflib`
+* Loses formatting-aware diff
+* Works only at paragraph granularity
+
+👉 Result:
+
+* No inline edits
+* No reviewer-style tracking
+* No formatting diff
+
+---
+
+### ❌ 2. No file watcher / automation loop
+
+Right now:
+
+* Manual batch execution
+
+Planned:
+
+* `watchdog` auto-trigger
+
+---
+
+### ❌ 3. No original file mapping (JID/AID logic)
+
+Your plan included:
+
+* Parsing filenames
+* UNC path lookup
+
+Current code:
+
+* Just matches filenames between folders
+
+---
+
+### ❌ 4. No multi-format export
+
+Planned:
+
+* DOCX + HTML + PDF
+
+Current:
+
+* DOCX + HTML only
+
+---
+
+### ❌ 5. No real diff extraction from tracked changes
+
+You simulate diff instead of:
+
+* Reading Word revision objects
+
+---
+
+# 🎯 What you should build next (priority order)
+
+## 🔥 Priority 1 — Add Word COM comparison (biggest upgrade)
+
+This will instantly level up your system.
+
+```python
+import win32com.client
+
+word = win32com.client.Dispatch("Word.Application")
+word.Visible = False
+
+doc1 = word.Documents.Open(old_path)
+doc2 = word.Documents.Open(new_path)
+
+comparison = word.CompareDocuments(doc1, doc2)
+
+comparison.SaveAs(compare_path)
+comparison.Close()
+
+doc1.Close(False)
+doc2.Close(False)
+word.Quit()
+```
+
+### Why this matters:
+
+* True tracked changes
+* Formatting preserved
+* Industry-standard output
+
+👉 Keep your current system as fallback.
+
+---
+
+## ⚙️ Priority 2 — Add file watcher (automation)
+
+Use `watchdog`:
+
+```bash
+pip install watchdog
+```
+
+Watch folder:
+
+* Trigger when NEW file arrives
+* Auto-run comparison
+
+---
+
+## 🧠 Priority 3 — Smart filename parsing (JID/AID)
+
+Instead of:
+
+```python
+base_name = extract_base_filename(file)
+```
+
+Move to:
+
+```python
+pattern = r'([A-Z]+)_(\d{8})'
+```
+
+Then map:
+
+```
+\\tnqfs01\CUTOOL\ELSEVIER\<JID><AID>\
+```
+
+---
+
+## 📊 Priority 4 — Improve diff granularity
+
+Right now:
+
+* Paragraph-level diff
+
+Upgrade to:
+
+* Sentence-level
+* Word-level inside paragraph
+
+Use:
+
+* `difflib.ndiff`
+* or `diff-match-patch`
+
+---
+
+## 📦 Priority 5 — Export PDF
+
+If Word COM is used:
+
+```python
+comparison.SaveAs(pdf_path, FileFormat=17)
+```
+
+---
+
+# 🚀 High-impact feature ideas (this will impress stakeholders)
+
+## 1. 🔍 “Jump to change” navigation
+
+In HTML:
+
+* Click → scroll to change
+* Add anchors
+
+---
+
+## 2. 📈 Trend tracking dashboard
+
+Store history:
+
+* Quality score per document over time
+* Show improvement/decline
+
+---
+
+## 3. 🧪 Change classification (very powerful)
+
+Instead of just:
+
+* Insert / Delete
+
+Add:
+
+* Title change
+* Author change
+* Figure/Table change
+* Reference change
+
+---
+
+## 4. 🔔 Notifications
+
+* Email / Teams webhook
+* “New comparison ready”
+
+---
+
+## 5. 🧠 AI-assisted summary (advanced)
+
+Generate:
+
+* “What changed?” summary
+* Key edits
+
+---
+
+## 6. ⚡ Parallel processing
+
+Use:
+
+```python
+concurrent.futures.ThreadPoolExecutor
+```
+
+---
+
+## 7. 🧹 Config-driven cleaning rules
+
+Move regex patterns to:
+
+```json
+config.json
+```
+
+So non-devs can tweak rules.
+
+---
+
+# 🧩 Architectural suggestion (important)
+
+Split your code into modules:
+
+```
+project/
+│
+├── watcher.py
+├── comparator/
+│   ├── word_comparator.py
+│   ├── fallback_diff.py
+│
+├── cleaner/
+│   └── document_cleaner.py
+│
+├── reporting/
+│   ├── html_generator.py
+│   └── dashboard.py
+│
+├── utils/
+│   ├── parser.py
+│   └── logger.py
+│
+└── main.py
+```
+
+👉 Your current file is too monolithic.
+
+---
+
+# 🧠 Final honest assessment
+
+You are at:
+
+### ✅ “Advanced internal tool” level
+
+Not yet at:
+
+### 🚀 “Production-grade automated document comparison system”
+
+---
+
+# ✔️ If you do only 3 things next
+
+1. Add **Word COM comparison**
+2. Add **watchdog automation**
+3. Improve **diff granularity**
+
+That alone will transform this into a **serious enterprise solution**.
+
+---
+
+If you want, I can next:
+
+* Refactor your code into production structure
+* Add Word COM module cleanly
+* Or build watcher service version
+
+Just tell me 👍
+
+
+Got it—you don’t need more theory, you need a **clear, high-quality implementation prompt** you can give to an LLM (or use yourself) to upgrade your system.
+
+Here’s a **production-grade prompt** tailored exactly to your current code and goals:
+
+---
+
+## 🧠 MASTER IMPLEMENTATION PROMPT
+
+```
+You are a senior Python architect. Upgrade my existing document comparison system into a production-ready automated pipeline.
+
+Current system capabilities:
+- Compares DOCX files from OLD and NEW folders
+- Cleans documents (removes coversheet, styles, metadata)
+- Performs paragraph-level diff using difflib
+- Generates DOCX comparison report
+- Generates HTML report and dashboard
+
+Goal:
+Enhance this into an enterprise-grade system with Microsoft Word comparison, automation, and better architecture.
+
+---
+
+### REQUIREMENTS
+
+#### 1. Add Microsoft Word COM Comparison (PRIMARY ENGINE)
+- Use win32com.client
+- Open OLD and NEW documents
+- Use Word's CompareDocuments method
+- Save outputs:
+  - comparison.docx (with tracked changes)
+  - comparison.pdf
+  - comparison.html
+- Ensure Word runs invisibly
+- Handle COM errors safely
+- Properly close all documents and quit Word
+
+---
+
+#### 2. Keep Existing Python Diff as FALLBACK
+- If Word is unavailable or fails:
+  - Automatically fall back to current difflib-based comparison
+- Maintain same output structure
+
+---
+
+#### 3. Implement File Watcher (Automation)
+- Use watchdog
+- Monitor NEW folder
+- Trigger comparison when:
+  - New file created
+  - File modified
+- Add delay mechanism to ensure file write completion
+- Log events clearly
+
+---
+
+#### 4. Implement Filename Parsing (JID + AID)
+- Parse filenames like:
+  [JID]_[AID]_tud_ACE_For_S100_Conversion.docx
+- Extract:
+  - JID (letters)
+  - AID (8 digits)
+- Validate format strictly
+
+---
+
+#### 5. Map Original File from UNC Path
+- Construct path:
+  \\tnqfs01\CUTOOL\ELSEVIER\<JID><AID>\TUD_Output\<JID>_<AID>_tud.docx
+- Check existence
+- Retry if network temporarily unavailable
+- Log missing files
+
+---
+
+#### 6. Improve Diff Granularity (Fallback Mode)
+- Upgrade from paragraph-level to:
+  - sentence-level diff
+  - word-level diff within sentences
+- Use:
+  - difflib.ndiff OR diff-match-patch
+- Highlight inline insertions/deletions
+
+---
+
+#### 7. Modularize the Codebase
+Refactor into:
+
+project/
+│
+├── main.py
+├── config.py
+├── watcher.py
+│
+├── comparator/
+│   ├── word_comparator.py
+│   ├── fallback_comparator.py
+│
+├── cleaner/
+│   └── document_cleaner.py
+│
+├── parser/
+│   └── filename_parser.py
+│
+├── reporting/
+│   ├── html_report.py
+│   ├── dashboard.py
+│
+├── utils/
+│   ├── logger.py
+│   ├── file_utils.py
+
+---
+
+#### 8. Improve Logging
+- Use Python logging module
+- Log levels:
+  - INFO
+  - WARNING
+  - ERROR
+- Write logs to file + console
+
+---
+
+#### 9. Add Retry & Stability Handling
+- Retry UNC access (3 attempts)
+- Wait for file size stabilization before processing
+- Handle file locks gracefully
+
+---
+
+#### 10. Enhance HTML Dashboard
+- Add:
+  - filtering (success / failed)
+  - sorting
+  - timestamp grouping
+- Add clickable links to:
+  - DOCX
+  - PDF
+  - HTML comparison
+
+---
+
+#### 11. Output Structure
+For each document:
+
+reports/
+  └── <JID>/<AID>/
+        ├── comparison_<timestamp>.docx
+        ├── comparison_<timestamp>.pdf
+        ├── comparison_<timestamp>.html
+        ├── report_<timestamp>.html
+
+---
+
+#### 12. Optional Enhancements (if time permits)
+- Email/Teams notification
+- Parallel processing
+- Config file (JSON/YAML)
+- Cleanup old temp files
+
+---
+
+### CODING STANDARDS
+
+- Python 3.10+
+- Use type hints
+- Add docstrings for all functions
+- Follow clean code principles
+- Avoid monolithic functions
+- Write reusable components
+
+---
+
+### OUTPUT EXPECTATION
+
+Provide:
+1. Full modular code
+2. Example config file
+3. Instructions to run:
+   - install dependencies
+   - run watcher
+4. Notes on Word COM limitations
+
+---
+
+### IMPORTANT
+
+- Preserve my existing cleaning logic (do NOT remove it)
+- Integrate it properly into the new pipeline
+- Ensure backward compatibility
+
+```
+
+---
+
+# 💡 How to use this
+
+You can:
+
+* Paste into ChatGPT (or another LLM)
+* Or break it into smaller tasks (recommended)
+
+---
+
+# 🔥 Pro tip (don’t skip this)
+
+Instead of asking for *everything at once*, run it in steps:
+
+1. “Implement only Word COM comparator”
+2. Then: “Add fallback logic”
+3. Then: “Add watchdog”
+
+👉 You’ll get **much cleaner code**
+
+---
+
+If you want, I can next:
+
+* Convert this into **step-by-step prompts**
+* Or directly **refactor your current code into modules**
+
+Just tell me 👍
+ 
+
+Good question—this is an important design decision, not just a small detail.
+
+---
+
+# 🧭 Do you need a UNC path here?
+
+### 👉 Short answer:
+
+**Yes — in your original architecture, UNC path is required.**
+But **in your current code, you are NOT using it yet.**
+
+---
+
+# 📌 What is a UNC path (in your context)?
+
+A UNC path is a **network file path** like:
+
+```
+\\tnqfs01\CUTOOL\ELSEVIER\JAC00033182\TUD_Output\JAC_00033182_tud.docx
+```
+
+Instead of:
+
+```
+D:\local\folder\file.docx
+```
+
+---
+
+# 🔍 Where UNC fits in your system
+
+From your plan:
+
+### Revised file (NEW)
+
+```
+h:\WORK\ELSEVIER\FOR-S100ACTXML\
+```
+
+### Original file (OLD)
+
+```
+\\tnqfs01\CUTOOL\ELSEVIER\<JID><AID>\TUD_Output\<JID>_<AID>_tud.docx
+```
+
+So:
+
+* **NEW file → local / working folder**
+* **OLD file → network server (UNC)**
+
+---
+
+# ⚠️ What your current code does
+
+Right now:
+
+```python
+OLD_FOLDER = r'd:\...\OLD'
+NEW_FOLDER = r'd:\...\NEW'
+```
+
+👉 This means:
+
+* You are using **local folders only**
+* No dynamic lookup
+* No JID/AID mapping
+* No UNC usage
+
+So your system is currently:
+
+> 🟡 “Manual comparison setup”
+> not
+> 🟢 “Automated production pipeline”
+
+---
+
+# 🧠 When you MUST use UNC path
+
+You should use UNC when:
+
+### ✅ 1. Originals are stored centrally (most common case)
+
+* Server like `\\tnqfs01`
+* Shared across teams
+* Single source of truth
+
+---
+
+### ✅ 2. Files are not copied locally
+
+Instead of:
+
+* Copy OLD → local folder ❌
+
+You:
+
+* Access directly via UNC ✅
+
+---
+
+### ✅ 3. You want full automation
+
+System flow:
+
+1. NEW file arrives
+2. Parse filename → JID + AID
+3. Build UNC path
+4. Fetch original automatically
+
+---
+
+# 🚫 When UNC is NOT needed
+
+You can skip UNC if:
+
+* You already **copy OLD files locally**
+* You are doing **testing or development**
+* Network access is unreliable
+
+---
+
+# ⚙️ How UNC should be implemented (your case)
+
+### Step 1 — Parse filename
+
+Example:
+
+```
+JAC_00033182_tud_ACE_For_S100_Conversion.docx
+```
+
+Extract:
+
+```
+JID = JAC
+AID = 00033182
+```
+
+---
+
+### Step 2 — Build UNC path
+
+```python
+def build_unc_path(jid, aid):
+    return fr"\\tnqfs01\CUTOOL\ELSEVIER\{jid}{aid}\TUD_Output\{jid}_{aid}_tud.docx"
+```
+
+---
+
+### Step 3 — Use it in your pipeline
+
+Replace:
+
+```python
+old_path = os.path.join(OLD_FOLDER, old_file)
+```
+
+With:
+
+```python
+old_path = build_unc_path(jid, aid)
+```
+
+---
+
+### Step 4 — Add safety checks
+
+```python
+if not os.path.exists(old_path):
+    print("⚠️ Original file not found on UNC path")
+```
+
+---
+
+# ⚠️ Real-world issues with UNC (important)
+
+UNC is powerful—but tricky:
+
+### 🔸 1. Permissions
+
+* Your script must run under a user that can access:
+
+  ```
+  \\tnqfs01\CUTOOL\
+  ```
+
+---
+
+### 🔸 2. Network delays
+
+* File may not be instantly accessible
+* Add retry logic
+
+---
+
+### 🔸 3. Word COM + UNC
+
+* Word **can open UNC paths**
+* But slower than local files
+
+---
+
+### 🔸 4. File locking
+
+* Another user may have file open
+
+---
+
+# 🧠 Best practice (recommended)
+
+Use **hybrid approach**:
+
+### ✅ Production:
+
+* Read OLD from UNC
+* Process in local temp folder
+
+Example:
+
+```python
+# Copy to temp first (recommended)
+temp_old = copy_to_temp(unc_path)
+
+# Then compare
+compare(temp_old, new_file)
+```
+
+---
+
+# 🟢 Final recommendation (clear decision)
+
+### Right now (your stage):
+
+👉 Continue using **local folders** for testing
+
+---
+
+### Next upgrade:
+
+👉 Introduce **UNC path + JID/AID parsing**
+
+---
+
+### Final production:
+
+👉 Use:
+
+* UNC for source
+* Local temp for processing
+* Auto watcher
+
+---
+
+# ✔️ Simple rule to remember
+
+> If originals live on a server → use UNC
+> If originals are already local → skip UNC
+
+---
+
+If you want next step, I can:
+
+* Add **UNC integration directly into your code**
+* Or give you a **drop-in function to upgrade your script**
+
+Just tell me 👍
+
+
+Good—this log actually tells a very clear story. Let’s break it down properly so you know **what’s truly working vs what’s blocking you right now**.
+
+---
+
+# ✅ What you HAVE successfully achieved
+
+## 1. ✅ Word COM integration is working
+
+From log:
+
+```text
+Word COM is available
+✓ Word COM available (primary engine)
+```
+
+👉 This is a big milestone:
+
+* Your system can use **Microsoft Word for comparison**
+* Primary engine is ready
+* Environment setup is correct
+
+---
+
+## 2. ✅ Dual-engine architecture is implemented
+
+```text
+✓ Word COM available (primary engine)
+✓ Python fallback available (WORD-level diff)
+```
+
+👉 That means:
+
+* You now have:
+
+  * Primary → Word COM
+  * Fallback → Python diff
+
+✔️ This matches your original architecture plan
+
+---
+
+## 3. ✅ Logging system is properly implemented
+
+Your logs show:
+
+* INFO / WARNING / ERROR levels
+* Structured pipeline logs
+* Execution summary
+
+👉 This is production-level logging 👍
+
+---
+
+## 4. ✅ Dashboard generation works
+
+```text
+Dashboard saved: ...\reports\index.html
+Dashboard opened in browser
+```
+
+👉 So:
+
+* HTML reporting pipeline is working
+* Output visualization is done
+
+---
+
+## 5. ✅ File watcher attempt is implemented
+
+```text
+📁 Document Comparison File Watcher
+Starting file watcher...
+```
+
+👉 You already:
+
+* Built watcher module
+* Integrated into pipeline
+
+---
+
+# ⚠️ What is NOT working (critical blockers)
+
+## ❌ 1. Filename parsing is completely failing
+
+### Error:
+
+```text
+Parse error: Filename does not match expected pattern
+```
+
+Files:
+
+```text
+JCHF_103107_tud.docx
+JCHF_103108_tud.docx
+```
+
+👉 Problem:
+Your parser expects:
+
+```text
+[JID]_[AID]_tud_ACE_For_S100_Conversion.docx
+```
+
+But actual files are:
+
+```text
+JCHF_103107_tud.docx
+```
+
+### 🚨 Impact:
+
+* JID/AID not extracted
+* UNC path cannot be built
+* Comparison never starts
+
+👉 This is your **#1 blocker**
+
+---
+
+## ❌ 2. Zero comparisons executed
+
+```text
+Successfully compared: 0
+Failed/Missing: 2
+```
+
+👉 Because:
+
+* Parser fails → pipeline stops early
+
+---
+
+## ❌ 3. File watcher is broken
+
+### Error:
+
+```text
+Failed to start watcher: 'handle' must be a _ThreadHandle
+```
+
+👉 This is a **threading / watchdog issue**
+
+Likely causes:
+
+* Incorrect observer start
+* Wrong threading usage
+* Python version mismatch with watchdog
+
+---
+
+## ❌ 4. UNC logic not reached (implicitly broken)
+
+Because:
+
+* Parsing fails → JID/AID missing
+* UNC path never constructed
+
+👉 So:
+
+* UNC feature exists conceptually
+* But not actually working yet
+
+---
+
+# 🟡 What is partially working
+
+## ⚠️ 1. Pipeline structure is correct
+
+You have:
+
+* Init → Process → Report → Dashboard
+
+But:
+
+* Execution stops early
+
+---
+
+## ⚠️ 2. Word COM not actually used yet
+
+Even though:
+
+```text
+Word COM is available
+```
+
+👉 It is NOT used because:
+
+* No valid file passed to comparator
+
+---
+
+# 📊 Overall status (honest assessment)
+
+| Component           | Status        |
+| ------------------- | ------------- |
+| Word COM engine     | ✅ Ready       |
+| Fallback diff       | ✅ Ready       |
+| Cleaning logic      | ✅ Working     |
+| Reporting/dashboard | ✅ Working     |
+| Filename parser     | ❌ Broken      |
+| UNC integration     | ❌ Blocked     |
+| File watcher        | ❌ Broken      |
+| End-to-end pipeline | ❌ Not working |
+
+---
+
+# 🎯 What you MUST fix next (in order)
+
+## 🔥 1. Fix filename parsing (critical)
+
+Your system is too strict.
+
+### Fix: Support multiple patterns
+
+Add support for:
+
+```text
+JCHF_103107_tud.docx
+JCHF_103107_20260426_153429.docx
+```
+
+### Example regex:
+
+```python
+r'([A-Z]+)_(\d{6,8})'
+```
+
+👉 Accept:
+
+* 6-digit AID
+* 8-digit AID
+
+---
+
+## 🔥 2. Add fallback parsing logic
+
+If strict pattern fails:
+
+* Try relaxed pattern
+* If still fails → log but continue
+
+---
+
+## 🔥 3. Fix file watcher error
+
+Error:
+
+```text
+'handle' must be a _ThreadHandle
+```
+
+👉 Likely fix:
+
+```python
+observer = Observer()
+observer.schedule(handler, path, recursive=False)
+observer.start()
+```
+
+AND ensure:
+
+```python
+observer.join()
+```
+
+---
+
+## 🔥 4. Test WITHOUT watcher first
+
+Before fixing watcher:
+
+👉 Run pipeline manually:
+
+* Ensure comparison works
+* Ensure Word COM runs
+
+---
+
+## 🔥 5. Enable actual comparison execution
+
+Right now:
+
+* System never reaches this stage
+
+After parser fix:
+
+* Word COM should trigger
+
+---
+
+# 🧠 Key insight (important)
+
+You didn’t fail—
+you built **90% of the system correctly**, but:
+
+> One small component (filename parsing) is blocking everything.
+
+---
+
+# ✔️ What “success” should look like in logs
+
+After fix, you should see:
+
+```text
+Processing: JCHF_103107_tud.docx
+Parsed JID: JCHF
+Parsed AID: 103107
+
+Using Word COM for comparison...
+Comparison completed successfully
+
+Saved:
+- comparison.docx
+- comparison.pdf
+- comparison.html
+```
+
+---
+
+# 🚀 Final takeaway
+
+You are **very close**.
+
+### Right now:
+
+> System = Engine ready, but ignition not working
+
+### After fixes:
+
+> Full automated pipeline
+
+---
+
+If you want, next I can:
+
+* Fix your **regex + parser code**
+* Fix **watchdog issue**
+* Or give a **working minimal pipeline version**
+
+Just tell me 👍
+
+
+
+
+Short answer: **you’re not using a UNC path in your current code—but you probably *should* in your final system.** Let me make it crystal clear.
+
+---
+
+# 🧭 What exactly is a UNC path?
+
+A **UNC (Universal Naming Convention) path** is how Windows accesses files on a **network server**, not your local disk.
+
+### Example:
+
+* Local path:
+
+```text
+D:\Compare\OLD\file.docx
+```
+
+* UNC path:
+
+```text
+\\tnqfs01\CUTOOL\ELSEVIER\JAC00033182\TUD_Output\JAC_00033182_tud.docx
+```
+
+👉 Think of it as:
+
+> “Go to server `tnqfs01`, open shared folder `CUTOOL`, then navigate folders.”
+
+---
+
+# 🧠 In your project — where UNC fits
+
+You described this architecture:
+
+### 🆕 NEW file (input)
+
+```
+h:\WORK\ELSEVIER\FOR-S100ACTXML\
+```
+
+### 📄 OLD/original file (source of truth)
+
+```
+\\tnqfs01\CUTOOL\ELSEVIER\<JID><AID>\TUD_Output\<JID>_<AID>_tud.docx
+```
+
+👉 That means:
+
+* NEW = local or working drive
+* OLD = **network server (UNC)**
+
+---
+
+# ⚠️ What your current code is doing
+
+Right now you have:
+
+```python
+OLD_FOLDER = r'd:\...\OLD'
+NEW_FOLDER = r'd:\...\NEW'
+```
+
+👉 So:
+
+* You are using **only local folders**
+* No server access
+* No UNC path
+* No automatic original lookup
+
+---
+
+# 🤔 Should you use UNC here?
+
+## ✅ YES — if this is your real workflow:
+
+* Originals are stored on a **central server**
+* You don’t manually copy OLD files
+* You want automation
+
+👉 Then UNC is **required**
+
+---
+
+## ❌ NO — if:
+
+* You manually place OLD files in a local folder
+* You are testing/debugging
+* Network access is unreliable
+
+👉 Then your current setup is fine
+
+---
+
+# 🔁 How UNC changes your workflow
+
+## 🔴 Current (manual)
+
+1. Put OLD file in folder
+2. Put NEW file in folder
+3. Run script
+
+---
+
+## 🟢 With UNC (automated)
+
+1. NEW file arrives
+2. Script reads filename → extracts JID + AID
+3. Script builds UNC path
+4. Fetches OLD file automatically from server
+5. Runs comparison
+
+👉 No manual copying needed
+
+---
+
+# ⚙️ How UNC is actually used in code
+
+### Step 1 — Extract from filename
+
+Example:
+
+```
+JAC_00033182_tud_ACE_For_S100_Conversion.docx
+```
+
+You extract:
+
+```python
+jid = "JAC"
+aid = "00033182"
+```
+
+---
+
+### Step 2 — Build UNC path
+
+```python
+def build_unc_path(jid, aid):
+    return fr"\\tnqfs01\CUTOOL\ELSEVIER\{jid}{aid}\TUD_Output\{jid}_{aid}_tud.docx"
+```
+
+---
+
+### Step 3 — Use instead of OLD_FOLDER
+
+Replace:
+
+```python
+old_path = os.path.join(OLD_FOLDER, old_file)
+```
+
+With:
+
+```python
+old_path = build_unc_path(jid, aid)
+```
+
+---
+
+# ⚠️ Important real-world considerations
+
+## 🔐 1. Permissions
+
+Your script must run under a user that can access:
+
+```
+\\tnqfs01\CUTOOL\
+```
+
+---
+
+## 🌐 2. Network reliability
+
+UNC depends on:
+
+* Network connection
+* Server availability
+
+👉 Add retry logic
+
+---
+
+## 🐢 3. Performance
+
+* Opening from UNC is slower than local disk
+
+👉 Best practice:
+
+```python
+copy UNC → temp local → process
+```
+
+---
+
+## 🔒 4. File locking
+
+Someone else might have the file open → access issues
+
+---
+
+# 🧠 Best practice (recommended architecture)
+
+### ✔️ Hybrid model
+
+1. Read OLD from UNC
+2. Copy to temp folder
+3. Process locally
+4. Delete temp
+
+---
+
+# 🟢 Final clarity (no confusion)
+
+### 👉 Your current code:
+
+❌ Does NOT use UNC
+✅ Uses local folders only
+
+---
+
+### 👉 Your intended system:
+
+✅ SHOULD use UNC
+(based on your earlier architecture)
+
+---
+
+# ✔️ Simple rule
+
+> If your originals live on a shared server → use UNC
+> If they’re already local → don’t complicate it
+
+---
+
+If you want next step, I can:
+
+* Add **UNC support directly into your existing code**
+* Or give a **drop-in upgrade snippet**
+
+Just say 👍

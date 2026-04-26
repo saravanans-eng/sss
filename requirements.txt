@@ -1,0 +1,15 @@
+# Document Comparison Pipeline Requirements
+
+# Core dependencies
+python-docx>=0.8.11          # DOCX file handling
+pywin32>=305                 # Windows COM interface (for Word)
+
+# Optional but recommended
+watchdog>=3.0.0              # File system monitoring for watcher mode
+diff-match-patch>=20200713   # Enhanced diff capabilities (optional)
+
+# Development dependencies
+pytest>=7.0.0                # Testing framework
+black>=22.0.0                # Code formatting
+flake8>=4.0.0                # Linting
+mypy>=0.950                  # Type checking
